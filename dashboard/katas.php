@@ -195,7 +195,7 @@ if ($r_prog) {
 
     if (video) {
       iframe.style.display = 'block';
-      iframe.src = video + '?autoplay=1&rel=0';
+      iframe.src = video + (video.includes('?') ? '&' : '?') + 'autoplay=1&rel=0&cc_load_policy=1&hl=pt&cc_lang_pref=pt';
     } else {
       iframe.style.display = 'none';
       iframe.src = '';

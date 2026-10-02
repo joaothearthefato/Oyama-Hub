@@ -109,7 +109,7 @@ require_once __DIR__ . '/header.php';
                         <div class="form-hint">Cole o link do YouTube para pré-visualizar.</div>
                         <div class="video-preview-container" id="kataVideoPreview">
                             <span class="video-preview-label">YouTube Preview</span>
-                            <iframe id="kataVideoFrame" src="" allowfullscreen
+                            <iframe id="kataVideoFrame" src="" title="Pré-visualização do vídeo do kata com suporte a legendas" allowfullscreen
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
                         </div>
                     </div>

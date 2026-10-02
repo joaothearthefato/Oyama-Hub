@@ -194,6 +194,10 @@ const OyamaToast = (() => {
     function show(mensagem, tipo = 'info', duracao = 4000) {
         if (!container) return;
 
+        if (typeof window.a11yVisualNotify === 'function') {
+            window.a11yVisualNotify(mensagem, tipo);
+        }
+
         const toast = document.createElement('div');
         toast.className = `oyama-toast toast-${tipo}`;
         toast.setAttribute('role', 'alert');

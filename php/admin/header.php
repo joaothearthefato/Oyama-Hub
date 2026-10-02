@@ -38,10 +38,15 @@ $csrf_token = csrf_token();
 <div class="admin-layout">
 
     <!-- SIDEBAR -->
-    <aside class="admin-sidebar" id="adminSidebar">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Menu Administrativo">
         <div class="admin-sidebar-header">
-            <img src="../../img/kyokushinicon.png" alt="Oyama Hub" class="admin-brand-icon">
-            <div class="admin-brand-title">OYAMA <span>HUB</span></div>
+            <div class="admin-brand-wrap">
+                <img src="../../img/kyokushinicon.png" alt="Oyama Hub" class="admin-brand-icon">
+                <div class="admin-brand-title">OYAMA <span>HUB</span></div>
+            </div>
+            <button class="admin-sidebar-close" id="adminSidebarClose" aria-label="Fechar menu lateral" title="Fechar menu">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
         </div>
 
         <nav class="admin-sidebar-nav">
@@ -108,12 +113,22 @@ $csrf_token = csrf_token();
         </div>
     </aside>
 
+    <!-- BACKDROP OVERLAY PARA DISPOSITIVOS MÓVEIS -->
+    <div class="admin-sidebar-overlay" id="adminSidebarOverlay" aria-hidden="true"></div>
+
     <!-- MAIN CONTENT CONTAINER -->
     <main class="admin-main">
         <!-- TOPBAR -->
         <header class="admin-topbar">
-            <div class="admin-topbar-title">
-                <h2><?= $page_title ?? 'Dashboard' ?></h2>
+            <div class="admin-topbar-left">
+                <button class="admin-hamburger-btn" id="adminHamburgerBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="adminSidebar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="admin-topbar-title">
+                    <h2><?= $page_title ?? 'Dashboard' ?></h2>
+                </div>
             </div>
             <div class="admin-topbar-actions">
                 <a href="../dashboard.php" class="btn-secondary" style="font-size:0.85rem; text-decoration:none;">Ver Área do Aluno</a>

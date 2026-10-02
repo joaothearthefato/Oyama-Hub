@@ -254,7 +254,8 @@ function openModal(card) {
   document.getElementById('modal-name').textContent   = card.dataset.nome;
   document.getElementById('modal-desc').textContent   = card.dataset.desc;
 
-  iframe.src = `https://www.youtube.com/embed/${vid}?autoplay=1&rel=0`;
+  iframe.title = 'Vídeo demonstrativo com suporte a legendas';
+  iframe.src = `https://www.youtube.com/embed/${vid}?autoplay=1&rel=0&cc_load_policy=1&hl=pt&cc_lang_pref=pt`;
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 }

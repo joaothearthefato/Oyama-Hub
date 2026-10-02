@@ -1,48 +1,35 @@
 <?php
 date_default_timezone_set('America/Sao_Paulo');
+
 // Erros do mysqli são tratados pelos retornos das funções (mysqli_query,
-// mysqli_stmt_execute...) e não por exceções, que a partir do PHP 8.1 são
-// lançadas por padrão e interrompem as respostas JSON da área administrativa.
+// mysqli_stmt_execute...) e não por exceções que interromperiam respostas JSON.
 mysqli_report(MYSQLI_REPORT_OFF);
 
-// Carrega configuração local sem versionar credenciais.
-function carregar_env_local(): void {
-    $arquivo = dirname(__DIR__) . DIRECTORY_SEPARATOR . '.env';
-    if (!is_readable($arquivo)) return;
+// Carrega a configuração centralizada do banco de dados (config/database.php)
+// Sem dependência obrigatória do arquivo .env
+require_once dirname(__DIR__) . '/config/database.php';
 
-    foreach (file($arquivo, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $linha) {
-        $linha = trim($linha);
-        if ($linha === '' || str_starts_with($linha, '#') || !str_contains($linha, '=')) continue;
-        [$chave, $valor] = explode('=', $linha, 2);
-        $chave = trim($chave);
-        $valor = trim(trim($valor), "\"'");
-        if ($chave !== '' && getenv($chave) === false) putenv($chave . '=' . $valor);
-    }
-}
+// Variáveis de conexão extraídas da configuração central
+$host    = $db_config['host'];
+$usuario = $db_config['username'];
+$senha   = $db_config['password'];
+$banco   = $db_config['dbname'];
+$charset = $db_config['charset'];
 
-carregar_env_local();
-
-$host = getenv('DB_HOST') ?: 'localhost';
-$usuario = getenv('DB_USER') !== false ? (string) getenv('DB_USER') : 'oyama_app';
-$senha = getenv('DB_PASSWORD') !== false ? (string) getenv('DB_PASSWORD') : '';
-$banco = getenv('DB_NAME') ?: 'oyama_hub';
-$charset = getenv('DB_CHARSET') ?: 'utf8mb4';
-
-// Criar conexão
-$conn = mysqli_connect($host, $usuario, $senha, $banco);
+// Conexão MySQLi (mantida para total compatibilidade com consultas legadas)
+$conn = @mysqli_connect($host, $usuario, $senha, $banco);
 
 if ($conn) {
     mysqli_set_charset($conn, $charset);
     mysqli_query($conn, "SET time_zone = '-03:00'");
-}
-
-// Verificar conexão mysqli
-if (!$conn) {
+} else {
+    error_log("Erro de conexão MySQLi no Oyama Hub: " . mysqli_connect_error());
     die("Serviço temporariamente indisponível. Por favor, tente novamente mais tarde.");
 }
 
-// Inicializar Singleton PDO (Disponibiliza $pdo para toda a aplicação)
+// Inicializar Conexão PDO Centralizada (Disponibiliza $pdo para toda a aplicação)
+$pdo = get_pdo_connection($db_config);
+
+// Configurar o Singleton Database para arquivos que chamam Database::getConnection()
 require_once __DIR__ . '/Database.php';
 Database::configure($host, $banco, $usuario, $senha, $charset);
-$pdo = Database::getConnection();
-?>

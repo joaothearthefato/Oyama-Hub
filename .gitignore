@@ -6,3 +6,4 @@
 uploads/perfil/*
 !uploads/perfil/.htaccess
 .vscode/*.local.json
+config/database.local.php

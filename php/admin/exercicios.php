@@ -117,7 +117,7 @@ require_once __DIR__ . '/header.php';
                         <div class="form-hint">Link YouTube com demonstração do exercício.</div>
                         <div class="video-preview-container" id="exVideoPreview">
                             <span class="video-preview-label">YouTube Preview</span>
-                            <iframe id="exVideoFrame" src="" allowfullscreen
+                            <iframe id="exVideoFrame" src="" title="Pré-visualização do vídeo com suporte a legendas" allowfullscreen
                                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
                         </div>
                     </div>

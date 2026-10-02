@@ -108,6 +108,10 @@
         document.body.appendChild(toast);
         toast.querySelector('.admin-toast-msg').textContent = String(msg);
 
+        if (typeof window.a11yVisualNotify === 'function') {
+            window.a11yVisualNotify(msg, type);
+        }
+
         // Stack multiple toasts
         const existing = document.querySelectorAll('.admin-toast');
         let offset = 28;
@@ -302,6 +306,94 @@
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#039;');
     }
+
+    // =========================================================================
+    // RESPONSIVE MOBILE SIDEBAR CONTROLLER
+    // =========================================================================
+    (function initAdminSidebar() {
+        const hamburgerBtn = document.getElementById('adminHamburgerBtn');
+        const sidebar = document.getElementById('adminSidebar');
+        const overlay = document.getElementById('adminSidebarOverlay');
+        const closeBtn = document.getElementById('adminSidebarClose');
+
+        if (!hamburgerBtn || !sidebar || !overlay) return;
+
+        function openSidebar() {
+            sidebar.classList.add('sidebar-open');
+            overlay.classList.add('overlay-open');
+            hamburgerBtn.classList.add('is-open');
+            hamburgerBtn.setAttribute('aria-expanded', 'true');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('admin-sidebar-locked');
+            if (closeBtn) {
+                setTimeout(() => closeBtn.focus(), 100);
+            }
+        }
+
+        function closeSidebar(restoreFocus = false) {
+            sidebar.classList.remove('sidebar-open');
+            overlay.classList.remove('overlay-open');
+            hamburgerBtn.classList.remove('is-open');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('admin-sidebar-locked');
+            if (restoreFocus && hamburgerBtn) hamburgerBtn.focus();
+        }
+
+        hamburgerBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (sidebar.classList.contains('sidebar-open')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeSidebar(true);
+            });
+        }
+
+        overlay.addEventListener('click', () => {
+            closeSidebar();
+        });
+
+        // Fechar com tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && sidebar.classList.contains('sidebar-open')) {
+                closeSidebar(true);
+            }
+        });
+
+        // Fechar automaticamente ao clicar em uma opção de navegação no mobile
+        sidebar.querySelectorAll('.admin-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    closeSidebar();
+                }
+            });
+        });
+
+        // Garantir estado limpo ao redimensionar tela
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024 && sidebar.classList.contains('sidebar-open')) {
+                closeSidebar();
+            }
+        });
+    })();
 </script>
+<script src="../../js/acessibilidade.js" defer></script>
+
+<!-- VLibras: Tradutor de LIBRAS oficial do Governo Federal -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
 </body>
 </html>

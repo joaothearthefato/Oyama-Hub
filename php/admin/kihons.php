@@ -129,7 +129,7 @@ require_once __DIR__ . '/header.php';
                     <div class="form-hint">Cole o link do YouTube para pré-visualizar abaixo.</div>
                     <div class="video-preview-container" id="kihonVideoPreview">
                         <span class="video-preview-label">Pré-visualização</span>
-                        <iframe id="kihonVideoFrame" src="" allowfullscreen
+                        <iframe id="kihonVideoFrame" src="" title="Pré-visualização do vídeo do kihon com suporte a legendas" allowfullscreen
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
                     </div>
                 </div>

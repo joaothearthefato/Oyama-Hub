@@ -54,6 +54,15 @@ class Database {
      */
     public static function getConnection(): PDO {
         if (self::$instance === null) {
+            $configFile = dirname(__DIR__) . '/config/database.php';
+            if (file_exists($configFile)) {
+                require_once $configFile;
+                if (function_exists('get_pdo_connection')) {
+                    self::$instance = get_pdo_connection();
+                    return self::$instance;
+                }
+            }
+
             $dsn = sprintf(
                 'mysql:host=%s;dbname=%s;charset=%s',
                 self::$host,
@@ -65,7 +74,7 @@ class Database {
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES   => false,
-                PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci, time_zone = '-03:00'"
+                PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES " . self::$charset . " COLLATE utf8mb4_unicode_ci, time_zone = '-03:00'"
             ];
 
             try {
