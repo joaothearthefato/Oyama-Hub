@@ -12,6 +12,30 @@ require_once __DIR__ . '/auth_check.php';
 
 $erro = null;
 $recuperacaoSolicitada = isset($_GET['recovery']) && $_GET['recovery'] === 'sent';
+$cadastroModal = null;
+$cadastroStatus = $_GET['cadastro'] ?? '';
+if ($cadastroStatus === 'sucesso') {
+    $cadastroModal = [
+        'title' => 'Cadastro realizado',
+        'message' => 'Sua conta foi criada com sucesso. Entre com seu e-mail e senha.',
+        'type' => 'success',
+    ];
+} elseif ($cadastroStatus === 'erro') {
+    $cadastroMessages = [
+        'data_nascimento_invalida' => 'Informe uma data de nascimento válida e não futura.',
+        'email_cadastrado' => 'Este e-mail já está cadastrado. Tente entrar ou use outro e-mail.',
+        'db_error' => 'Não foi possível salvar seus dados. Tente novamente mais tarde.',
+        'campos_obrigatorios' => 'Preencha todos os campos obrigatórios.',
+        'email_invalido' => 'Informe um endereço de e-mail válido.',
+        'senha_invalida' => 'A senha deve ter no mínimo 8 caracteres.',
+        'faixa_invalida' => 'Selecione uma faixa válida.',
+    ];
+    $cadastroModal = [
+        'title' => 'Não foi possível concluir o cadastro',
+        'message' => $cadastroMessages[$_GET['msg'] ?? ''] ?? 'Ocorreu um erro ao criar sua conta. Tente novamente.',
+        'type' => 'error',
+    ];
+}
 
 if (isset($_POST["email"])) {
     validar_csrf();
@@ -55,6 +79,8 @@ if (isset($_POST["email"])) {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/registerlogin.css">
+  <link rel="stylesheet" href="../css/app-modal.css">
+  <script src="../js/app-modal.js" defer></script>
   <script>
     (function() {
       var t = localStorage.getItem('oyama-theme');
@@ -161,6 +187,19 @@ if (isset($_POST["email"])) {
   </main>
 
 </div>
+
+<?php if ($cadastroModal): ?>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    window.AppModal.alert({
+      title: <?= json_encode($cadastroModal['title'], JSON_UNESCAPED_UNICODE) ?>,
+      message: <?= json_encode($cadastroModal['message'], JSON_UNESCAPED_UNICODE) ?>,
+      type: <?= json_encode($cadastroModal['type']) ?>,
+      buttonText: 'Entendi'
+    });
+  });
+</script>
+<?php endif; ?>
 
 <!-- ── Modal: Recuperação de Senha ── -->
 <div class="modal-overlay" id="modal-forgot-password" role="dialog" aria-modal="true" aria-labelledby="modal-forgot-title">

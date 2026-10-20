@@ -19,17 +19,17 @@ $nascimento = $_POST["nascimento"] ?? "";
 $faixa_id = $_POST["faixa_id"] ?? "";
 
 if ($nome === "" || $email === "" || $senha === "" || $nascimento === "") {
-    header("Location: registro.php?status=erro&msg=campos_obrigatorios");
+    header("Location: login.php?cadastro=erro&msg=campos_obrigatorios");
     exit();
 }
 
 if (strlen($senha) < 8 || strlen($senha) > 255) {
-    header("Location: registro.php?status=erro&msg=senha_invalida");
+    header("Location: login.php?cadastro=erro&msg=senha_invalida");
     exit();
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    header("Location: registro.php?status=erro&msg=email_invalido");
+    header("Location: login.php?cadastro=erro&msg=email_invalido");
     exit();
 }
 
@@ -40,7 +40,7 @@ if (
     $dataNascimento->format('Y-m-d') !== $nascimento ||
     $dataNascimento > new DateTime('today')
 ) {
-    header("Location: registro.php?status=erro&msg=data_nascimento_invalida");
+    header("Location: login.php?cadastro=erro&msg=data_nascimento_invalida");
     exit();
 }
 
@@ -56,7 +56,7 @@ $stmt = mysqli_prepare(
 
 if (!$stmt) {
     error_log("Erro ao preparar SELECT: " . mysqli_error($conn));
-    header("Location: registro.php?status=erro&msg=db_error");
+    header("Location: login.php?cadastro=erro&msg=db_error");
     exit();
 }
 
@@ -66,7 +66,7 @@ if (!mysqli_stmt_execute($stmt)) {
     error_log("Erro ao executar SELECT: " . mysqli_stmt_error($stmt));
     mysqli_stmt_close($stmt);
 
-    header("Location: registro.php?status=erro&msg=db_error");
+    header("Location: login.php?cadastro=erro&msg=db_error");
     exit();
 }
 
@@ -76,7 +76,7 @@ if ($result && mysqli_num_rows($result) > 0) {
     mysqli_stmt_close($stmt);
     mysqli_close($conn);
 
-    header("Location: registro.php?status=erro&msg=email_cadastrado");
+    header("Location: login.php?cadastro=erro&msg=email_cadastrado");
     exit();
 }
 
@@ -98,7 +98,7 @@ if ($faixa_id === "") {
         error_log("Erro ao preparar INSERT: " . mysqli_error($conn));
         mysqli_close($conn);
 
-        header("Location: registro.php?status=erro&msg=db_error");
+        header("Location: login.php?cadastro=erro&msg=db_error");
         exit();
     }
 
@@ -116,17 +116,32 @@ if ($faixa_id === "") {
     $faixa_id_sql = (int) $faixa_id;
 
     if ($faixa_id_sql <= 0) {
-        header("Location: registro.php?status=erro&msg=faixa_invalida");
+        header("Location: login.php?cadastro=erro&msg=faixa_invalida");
         exit();
     }
 
     $stmt_faixa = mysqli_prepare($conn, "SELECT id FROM faixas WHERE id = ?");
-    mysqli_stmt_bind_param($stmt_faixa, "i", $faixa_id_sql);
-    mysqli_stmt_execute($stmt_faixa);
-    if (!mysqli_fetch_assoc(mysqli_stmt_get_result($stmt_faixa))) {
-        header("Location: registro.php?status=erro&msg=faixa_invalida");
+    if (!$stmt_faixa) {
+        error_log("Erro ao preparar SELECT de faixa: " . mysqli_error($conn));
+        mysqli_close($conn);
+        header("Location: login.php?cadastro=erro&msg=db_error");
         exit();
     }
+    mysqli_stmt_bind_param($stmt_faixa, "i", $faixa_id_sql);
+    if (!mysqli_stmt_execute($stmt_faixa)) {
+        error_log("Erro ao verificar faixa: " . mysqli_stmt_error($stmt_faixa));
+        mysqli_stmt_close($stmt_faixa);
+        mysqli_close($conn);
+        header("Location: login.php?cadastro=erro&msg=db_error");
+        exit();
+    }
+    if (!mysqli_fetch_assoc(mysqli_stmt_get_result($stmt_faixa))) {
+        mysqli_stmt_close($stmt_faixa);
+        mysqli_close($conn);
+        header("Location: login.php?cadastro=erro&msg=faixa_invalida");
+        exit();
+    }
+    mysqli_stmt_close($stmt_faixa);
 
     $stmt_insert = mysqli_prepare(
         $conn,
@@ -139,7 +154,7 @@ if ($faixa_id === "") {
         error_log("Erro ao preparar INSERT: " . mysqli_error($conn));
         mysqli_close($conn);
 
-        header("Location: registro.php?status=erro&msg=db_error");
+        header("Location: login.php?cadastro=erro&msg=db_error");
         exit();
     }
 
@@ -170,7 +185,7 @@ if (mysqli_stmt_execute($stmt_insert)) {
     mysqli_stmt_close($stmt_insert);
     mysqli_close($conn);
 
-    header("Location: login.php?status=sucesso_registro");
+    header("Location: login.php?cadastro=sucesso");
     exit();
 }
 
@@ -184,7 +199,7 @@ error_log("Erro ao inserir usuário: " . $erro);
 mysqli_stmt_close($stmt_insert);
 mysqli_close($conn);
 
-header("Location: registro.php?status=erro&msg=db_error");
+header("Location: login.php?cadastro=erro&msg=db_error");
 exit();
 
 ?>

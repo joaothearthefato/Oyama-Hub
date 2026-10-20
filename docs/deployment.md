@@ -7,7 +7,7 @@ Configure `.env` fora do controle de versão usando `.env.example` como referên
 ## Banco
 
 - Instalação nova: execute `database/schema.sql`.
-- Instalação existente: aplique as migrations em ordem.
+- Instalação existente: aplique as migrations em ordem, incluindo `002_remove_professor_account_type.sql` para substituir contas professor/sensei por aluno. O papel `admin` permanece reservado ao painel administrativo.
 - Não use `sql/schema.sql`; ele foi arquivado como versão histórica.
 
 ## Apache/XAMPP

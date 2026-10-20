@@ -32,11 +32,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     validar_csrf();
     $nome      = trim($_POST['nome'] ?? '');
     $nascimento = $_POST['nascimento'] ?? '';
-    $stmt_faixa_atual = mysqli_prepare($conn, 'SELECT faixa_id FROM usuarios WHERE id = ?');
-    mysqli_stmt_bind_param($stmt_faixa_atual, 'i', $usuario_id);
-    mysqli_stmt_execute($stmt_faixa_atual);
-    $faixa_atual = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt_faixa_atual));
-    $faixa_id = intval($faixa_atual['faixa_id'] ?? 0);
+    $faixa_post = $_POST['faixa_id'] ?? '';
+    $faixa_input = is_string($faixa_post) ? trim($faixa_post) : 'invalid';
+    $faixa_id = null;
     $nova_senha = $_POST['nova_senha'] ?? '';
     $conf_senha = $_POST['confirmar_senha'] ?? '';
 
@@ -45,24 +43,63 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     if (empty($nome) || empty($nascimento) || !$dataNascimento || $dataNascimento->format('Y-m-d') !== $nascimento || $dataNascimento > new DateTime('today')) {
         $msg_erro = 'Preencha todos os campos obrigatórios.';
         $abrir_modal_edicao = true;
+    } elseif ($faixa_input !== '' && filter_var($faixa_input, FILTER_VALIDATE_INT) === false) {
+        $msg_erro = 'Selecione uma faixa válida.';
+        $abrir_modal_edicao = true;
+    } elseif ($faixa_input !== '' && (int) $faixa_input <= 0) {
+        $msg_erro = 'Selecione uma faixa válida.';
+        $abrir_modal_edicao = true;
     } elseif (!empty($nova_senha) && $nova_senha !== $conf_senha) {
         $msg_erro = 'As senhas não coincidem.';
         $abrir_modal_edicao = true;
     } else {
-        if (!empty($nova_senha)) {
-            $hash = password_hash($nova_senha, PASSWORD_DEFAULT);
-            $stmt = mysqli_prepare($conn, "UPDATE usuarios SET nome=?, nascimento=?, faixa_id=?, senha_hash=? WHERE id=?");
-            mysqli_stmt_bind_param($stmt, "ssisi", $nome, $nascimento, $faixa_id, $hash, $usuario_id);
-        } else {
-            $stmt = mysqli_prepare($conn, "UPDATE usuarios SET nome=?, nascimento=?, faixa_id=? WHERE id=?");
-            mysqli_stmt_bind_param($stmt, "ssii", $nome, $nascimento, $faixa_id, $usuario_id);
+        if ($faixa_input !== '') {
+            $faixa_id = (int) $faixa_input;
+            $stmt_faixa = mysqli_prepare($conn, 'SELECT id FROM faixas WHERE id = ?');
+            if (!$stmt_faixa) {
+                error_log('Erro ao preparar validação da faixa: ' . mysqli_error($conn));
+                $msg_erro = 'Erro ao validar a faixa. Tente novamente.';
+                $abrir_modal_edicao = true;
+            } else {
+                mysqli_stmt_bind_param($stmt_faixa, 'i', $faixa_id);
+                if (!mysqli_stmt_execute($stmt_faixa)) {
+                    error_log('Erro ao validar faixa: ' . mysqli_stmt_error($stmt_faixa));
+                    $msg_erro = 'Erro ao validar a faixa. Tente novamente.';
+                    $abrir_modal_edicao = true;
+                } elseif (!mysqli_fetch_assoc(mysqli_stmt_get_result($stmt_faixa))) {
+                    $msg_erro = 'Selecione uma faixa válida.';
+                    $abrir_modal_edicao = true;
+                }
+                mysqli_stmt_close($stmt_faixa);
+            }
         }
-        if ($stmt && mysqli_stmt_execute($stmt)) {
-            $_SESSION['nome'] = $nome;
-            $msg_sucesso = 'Perfil atualizado com sucesso!';
-        } else {
-            $msg_erro = 'Erro ao atualizar perfil. Tente novamente.';
-            $abrir_modal_edicao = true;
+
+        if (!$abrir_modal_edicao) {
+            if (!empty($nova_senha)) {
+                $hash = password_hash($nova_senha, PASSWORD_DEFAULT);
+                $stmt = mysqli_prepare($conn, "UPDATE usuarios SET nome=?, nascimento=?, faixa_id=?, senha_hash=? WHERE id=?");
+                if ($stmt) {
+                    mysqli_stmt_bind_param($stmt, "ssisi", $nome, $nascimento, $faixa_id, $hash, $usuario_id);
+                }
+            } else {
+                $stmt = mysqli_prepare($conn, "UPDATE usuarios SET nome=?, nascimento=?, faixa_id=? WHERE id=?");
+                if ($stmt) {
+                    mysqli_stmt_bind_param($stmt, "ssii", $nome, $nascimento, $faixa_id, $usuario_id);
+                }
+            }
+
+            if ($stmt && mysqli_stmt_execute($stmt)) {
+                $_SESSION['nome'] = $nome;
+                $msg_sucesso = 'Perfil atualizado com sucesso!';
+                mysqli_stmt_close($stmt);
+            } else {
+                error_log('Erro ao atualizar perfil: ' . ($stmt ? mysqli_stmt_error($stmt) : mysqli_error($conn)));
+                $msg_erro = 'Erro ao atualizar perfil. Tente novamente.';
+                $abrir_modal_edicao = true;
+                if ($stmt) {
+                    mysqli_stmt_close($stmt);
+                }
+            }
         }
     }
 }
@@ -75,6 +112,9 @@ $sql_user = "SELECT u.nome, u.email, u.nascimento, u.tipo, u.criado_em, u.foto_p
              WHERE u.id = $usuario_id";
 $result = mysqli_query($conn, $sql_user);
 $usuario = mysqli_fetch_assoc($result);
+if ($abrir_modal_edicao && isset($_POST['faixa_id'])) {
+    $usuario['faixa_id'] = $_POST['faixa_id'] === '' ? null : (int) $_POST['faixa_id'];
+}
 
 // RF08 – Buscar progresso geral (resumo rápido)
 $sql_treinos_count = "SELECT COUNT(*) as total, SUM(duracao_min) as total_min FROM treinos WHERE usuario_id = $usuario_id";
@@ -148,7 +188,7 @@ mysqli_close($conn);
         </button>
         <div class="perfil-hero-info">
             <h1><?= htmlspecialchars($usuario['nome']) ?></h1>
-            <p class="perfil-tipo"><?= ucfirst($usuario['tipo'] ?? 'Aluno') ?> · <?= htmlspecialchars($usuario['faixa_nome'] ?? 'Sem faixa') ?></p>
+            <p class="perfil-tipo"><?= ($usuario['tipo'] ?? 'aluno') === 'admin' ? 'Administrador do sistema' : 'Aluno' ?> · <?= htmlspecialchars($usuario['faixa_nome'] ?? 'Sem faixa') ?></p>
             <p class="perfil-meta">Membro há <strong><?= $membro_dias ?></strong> dias · <?= $idade ?> anos</p>
         </div>
     </section>
@@ -207,7 +247,7 @@ mysqli_close($conn);
                 <div class="photo-modal-header-title">
                     <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                     <div>
-                        <span class="profile-edit-kicker">IDENTIDADE DO DOJÔ</span>
+                        <span class="profile-edit-kicker">MEU PERFIL</span>
                         <h2 id="profileEditTitle">EDITAR PERFIL</h2>
                     </div>
                 </div>
@@ -231,12 +271,13 @@ mysqli_close($conn);
                     </div>
                     <div class="form-group profile-edit-full">
                         <label for="edit_faixa">Faixa atual</label>
-                        <select id="edit_faixa" name="faixa_id" disabled aria-describedby="faixa-help">
+                        <select id="edit_faixa" name="faixa_id" aria-describedby="faixa-help">
+                            <option value="" <?= empty($usuario['faixa_id']) ? 'selected' : '' ?>>Sem faixa definida</option>
                             <?php foreach ($faixas as $faixa): ?>
                                 <option value="<?= intval($faixa['id']) ?>" <?= intval($faixa['id']) === intval($usuario['faixa_id']) ? 'selected' : '' ?>><?= htmlspecialchars($faixa['nome']) ?></option>
                             <?php endforeach; ?>
                         </select>
-                        <small id="faixa-help">A graduação é atualizada pelo administrador do dojo.</small>
+                        <small id="faixa-help">Você pode atualizar sua faixa sempre que precisar.</small>
                     </div>
                 </div>
                 <div class="form-separator"><span>SEGURANÇA</span></div>
@@ -304,10 +345,12 @@ mysqli_close($conn);
                         <span class="dado-label">Faixa Atual</span>
                         <span class="dado-valor faixa-badge"><?= htmlspecialchars($usuario['faixa_nome'] ?? '—') ?></span>
                     </li>
+                    <?php if (($usuario['tipo'] ?? 'aluno') === 'admin'): ?>
                     <li>
-                        <span class="dado-label">Tipo de Conta</span>
-                        <span class="dado-valor"><?= ucfirst($usuario['tipo'] ?? 'aluno') ?></span>
+                        <span class="dado-label">Acesso</span>
+                        <span class="dado-valor">Administrador do sistema</span>
                     </li>
+                    <?php endif; ?>
                     <li>
                         <span class="dado-label">Membro desde</span>
                         <span class="dado-valor"><?= date('d/m/Y', strtotime($usuario['criado_em'])) ?></span>
