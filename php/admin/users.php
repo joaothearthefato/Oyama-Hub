@@ -7,22 +7,16 @@ require_once __DIR__ . '/header.php';
     <div class="panel-header">
         <div class="panel-title">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <h3>Gestão de Praticantes e Administradores</h3>
+            <h3>Gestão de Alunos</h3>
         </div>
         <div class="panel-controls">
             <div class="search-input-box">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <input type="text" id="userSearch" placeholder="Buscar por Nome ou E-mail...">
             </div>
-            <select class="select-filter" id="userFilterTipo">
-                <option value="">Todos os Tipos</option>
-                <option value="aluno">Aluno / Praticante</option>
-                <option value="professor">Professor / Sensei</option>
-                <option value="admin">Administrador</option>
-            </select>
             <button class="btn-primary" id="btnOpenAddUser">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                Cadastrar Usuário
+                Cadastrar Aluno
             </button>
         </div>
     </div>
@@ -35,7 +29,7 @@ require_once __DIR__ . '/header.php';
                     <th>Nome</th>
                     <th>E-mail</th>
                     <th>Faixa Atual</th>
-                    <th>Tipo / Permissão</th>
+                    <th>Conta</th>
                     <th>Status</th>
                     <th>Data Cadastro</th>
                     <th>Ações</th>
@@ -50,11 +44,11 @@ require_once __DIR__ . '/header.php';
     </div>
 </div>
 
-<!-- MODAL: EDIT USER & PERMISSIONS -->
+<!-- MODAL: USER EDITION -->
 <div class="modal-overlay" id="userModal">
     <div class="modal-content">
         <div class="modal-header">
-            <h3 id="userModalTitle">Editar Usuário & Permissões</h3>
+            <h3 id="userModalTitle">Editar Aluno</h3>
             <button class="btn-close-modal" id="btnCloseUserModal">&times;</button>
         </div>
         <form id="userForm">
@@ -76,21 +70,11 @@ require_once __DIR__ . '/header.php';
                     <input type="date" id="userNascimento" name="nascimento" class="form-control" max="<?= date('Y-m-d') ?>" required>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="userTipo">Tipo de Conta / Nível de Acesso *</label>
-                        <select id="userTipo" name="tipo" class="form-control" required>
-                            <option value="aluno">ALUNO (Área do usuário)</option>
-                            <option value="professor">PROFESSOR (Sensei)</option>
-                            <option value="admin">ADMIN (Acesso Total)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="userFaixa">Faixa / Graduação</label>
-                        <select id="userFaixa" name="faixa_id" class="form-control">
-                            <!-- Populated via JS -->
-                        </select>
-                    </div>
+                <div class="form-group">
+                    <label for="userFaixa">Faixa / Graduação</label>
+                    <select id="userFaixa" name="faixa_id" class="form-control">
+                        <!-- Populated via JS -->
+                    </select>
                 </div>
 
                 <div class="form-row">
@@ -103,7 +87,7 @@ require_once __DIR__ . '/header.php';
                     </div>
                     <div class="form-group">
                         <label for="userNovaSenha" id="userSenhaLabel">Redefinir Senha (Opcional)</label>
-                        <input type="password" id="userNovaSenha" name="nova_senha" class="form-control" placeholder="Deixe em branco para manter" minlength="6">
+                        <input type="password" id="userNovaSenha" name="nova_senha" class="form-control" placeholder="Deixe em branco para manter" minlength="8">
                     </div>
                 </div>
             </div>
@@ -122,7 +106,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const tbody = document.getElementById('usersTbody');
     const searchInput = document.getElementById('userSearch');
-    const filterTipo = document.getElementById('userFilterTipo');
     const selectFaixa = document.getElementById('userFaixa');
 
     const modal = document.getElementById('userModal');
@@ -149,12 +132,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function renderUsers() {
         const q = searchInput.value.toLowerCase().trim();
-        const tipoVal = filterTipo.value;
-
         const filtered = usersData.filter(u => {
-            const matchesQ = u.nome.toLowerCase().includes(q) || u.email.toLowerCase().includes(q);
-            const matchesTipo = !tipoVal || u.tipo === tipoVal;
-            return matchesQ && matchesTipo;
+            return u.nome.toLowerCase().includes(q) || u.email.toLowerCase().includes(q);
         });
 
         if (filtered.length === 0) {
@@ -173,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </span>
                 </td>
                 <td>
-                    <span class="badge badge-${u.tipo}">${u.tipo.toUpperCase()}</span>
+                    <span class="badge badge-${u.tipo}">${u.tipo === 'admin' ? 'ADMIN (SISTEMA)' : 'ALUNO'}</span>
                 </td>
                 <td>
                     ${u.ativo == 1 
@@ -199,13 +178,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     searchInput.addEventListener('input', renderUsers);
-    filterTipo.addEventListener('change', renderUsers);
 
     document.getElementById('btnOpenAddUser').addEventListener('click', () => {
         form.reset();
         document.getElementById('userId').value = '0';
-        document.getElementById('userModalTitle').textContent = 'Cadastrar Novo Usuário';
-        document.getElementById('userSenhaLabel').textContent = 'Senha de Acesso * (mínimo 6 caracteres)';
+        document.getElementById('userModalTitle').textContent = 'Cadastrar Aluno';
+        document.getElementById('userSenhaLabel').textContent = 'Senha de Acesso * (mínimo 8 caracteres)';
         document.getElementById('userNovaSenha').placeholder = 'Defina a senha inicial';
         document.getElementById('userNovaSenha').required = true;
         modal.classList.add('active');
@@ -221,7 +199,6 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('userId').value = u.id;
         document.getElementById('userNome').value = u.nome;
         document.getElementById('userEmail').value = u.email;
-        document.getElementById('userTipo').value = u.tipo;
         document.getElementById('userFaixa').value = u.faixa_id || 0;
         document.getElementById('userAtivo').value = u.ativo;
         document.getElementById('userNascimento').value = u.nascimento || '';
@@ -242,7 +219,6 @@ document.addEventListener('DOMContentLoaded', function() {
             nome: document.getElementById('userNome').value,
             email: document.getElementById('userEmail').value,
             nascimento: document.getElementById('userNascimento').value,
-            tipo: document.getElementById('userTipo').value,
             faixa_id: document.getElementById('userFaixa').value,
             ativo: document.getElementById('userAtivo').value
         };

@@ -10,6 +10,8 @@ $messages = [
     'db_error'                 => 'Erro ao salvar seus dados. Tente novamente mais tarde.',
     'campos_obrigatorios'      => 'Por favor, preencha todos os campos obrigatórios.',
     'email_invalido'           => 'Informe um endereço de e-mail válido.',
+    'senha_invalida'           => 'A senha deve ter no mínimo 8 caracteres.',
+    'faixa_invalida'           => 'Selecione uma faixa válida.',
     'perfil_integrado'         => 'O processo de perfil foi integrado ao cadastro. Use o formulário de registro.',
 ];
 $feedback = '';
@@ -115,8 +117,8 @@ mysqli_close($conn);
         <div class="form-field">
           <label for="senha" class="form-label">Senha</label>
           <input type="password" id="senha" name="senha" class="form-input"
-                 placeholder="Mínimo 6 caracteres" autocomplete="new-password"
-                 minlength="6" required>
+                 placeholder="Mínimo 8 caracteres" autocomplete="new-password"
+                 minlength="8" required>
         </div>
 
         <div class="form-field">

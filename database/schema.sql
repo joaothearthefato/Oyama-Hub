@@ -67,7 +67,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     email       VARCHAR(150)    NOT NULL UNIQUE,
     senha_hash  VARCHAR(255)    NOT NULL,        
     nascimento  DATE            NOT NULL,           
-    tipo        ENUM('aluno','professor','admin') NOT NULL DEFAULT 'aluno',
+    tipo        ENUM('aluno','admin') NOT NULL DEFAULT 'aluno',
     faixa_id    TINYINT UNSIGNED DEFAULT NULL,
     ativo       BOOLEAN         NOT NULL DEFAULT TRUE,
     foto_perfil VARCHAR(255)    DEFAULT 'default_avatar.png',

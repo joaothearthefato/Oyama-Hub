@@ -25,7 +25,6 @@ switch ($method) {
             }
         } else {
             $q = trim($_GET['q'] ?? '');
-            $tipo = trim($_GET['tipo'] ?? '');
             $faixa_id = intval($_GET['faixa_id'] ?? 0);
             $page = max(1, intval($_GET['page'] ?? 1));
             $limit = intval($_GET['limit'] ?? 15);
@@ -41,11 +40,6 @@ switch ($method) {
                 $params[] = $paramQ;
                 $params[] = $paramQ;
                 $types .= "ss";
-            }
-            if (!empty($tipo)) {
-                $where[] = "u.tipo = ?";
-                $params[] = $tipo;
-                $types .= "s";
             }
             if ($faixa_id > 0) {
                 $where[] = "u.faixa_id = ?";
@@ -124,7 +118,6 @@ switch ($method) {
         $email = trim($input['email'] ?? '');
         $senha = trim($input['senha'] ?? '');
         $nascimento = trim($input['nascimento'] ?? '');
-        $tipo = trim($input['tipo'] ?? 'aluno');
         $faixa_id = intval($input['faixa_id'] ?? 0);
         $ativo = isset($input['ativo']) ? (intval($input['ativo']) ? 1 : 0) : 1;
 
@@ -134,8 +127,8 @@ switch ($method) {
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             api_error('Email inválido', 400);
         }
-        if (strlen($senha) < 6) {
-            api_error('A senha deve ter no mínimo 6 caracteres', 400);
+        if (strlen($senha) < 8) {
+            api_error('A senha deve ter no mínimo 8 caracteres', 400);
         }
 
         if (!nascimento_valido($nascimento)) {
@@ -145,8 +138,8 @@ switch ($method) {
         $passHash = password_hash($senha, PASSWORD_DEFAULT);
         $faixaParam = $faixa_id > 0 ? $faixa_id : null;
 
-        $stmt = mysqli_prepare($conn, "INSERT INTO usuarios (nome, email, senha_hash, nascimento, tipo, faixa_id, ativo) VALUES (?, ?, ?, ?, ?, ?, ?)");
-        mysqli_stmt_bind_param($stmt, "sssssii", $nome, $email, $passHash, $nascimento, $tipo, $faixaParam, $ativo);
+        $stmt = mysqli_prepare($conn, "INSERT INTO usuarios (nome, email, senha_hash, nascimento, tipo, faixa_id, ativo) VALUES (?, ?, ?, ?, 'aluno', ?, ?)");
+        mysqli_stmt_bind_param($stmt, "ssssii", $nome, $email, $passHash, $nascimento, $faixaParam, $ativo);
 
         if (mysqli_stmt_execute($stmt)) {
             $newId = mysqli_insert_id($conn);
@@ -165,7 +158,6 @@ switch ($method) {
         $nome = trim($input['nome'] ?? '');
         $email = trim($input['email'] ?? '');
         $nascimento = trim($input['nascimento'] ?? '');
-        $tipo = trim($input['tipo'] ?? 'aluno');
         $faixa_id = intval($input['faixa_id'] ?? 0);
         $ativo = isset($input['ativo']) ? (intval($input['ativo']) ? 1 : 0) : 1;
         $nova_senha = trim($input['nova_senha'] ?? '');
@@ -176,8 +168,8 @@ switch ($method) {
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             api_error('Email inválido', 400);
         }
-        if (!empty($nova_senha) && strlen($nova_senha) < 6) {
-            api_error('A nova senha deve ter no mínimo 6 caracteres', 400);
+        if (!empty($nova_senha) && strlen($nova_senha) < 8) {
+            api_error('A nova senha deve ter no mínimo 8 caracteres', 400);
         }
 
         if (!nascimento_valido($nascimento)) {
@@ -188,11 +180,11 @@ switch ($method) {
 
         if (!empty($nova_senha)) {
             $passHash = password_hash($nova_senha, PASSWORD_DEFAULT);
-            $stmt = mysqli_prepare($conn, "UPDATE usuarios SET nome = ?, email = ?, nascimento = ?, tipo = ?, faixa_id = ?, ativo = ?, senha_hash = ? WHERE id = ?");
-            mysqli_stmt_bind_param($stmt, "ssssiisi", $nome, $email, $nascimento, $tipo, $faixaParam, $ativo, $passHash, $id);
+            $stmt = mysqli_prepare($conn, "UPDATE usuarios SET nome = ?, email = ?, nascimento = ?, faixa_id = ?, ativo = ?, senha_hash = ? WHERE id = ?");
+            mysqli_stmt_bind_param($stmt, "sssiisi", $nome, $email, $nascimento, $faixaParam, $ativo, $passHash, $id);
         } else {
-            $stmt = mysqli_prepare($conn, "UPDATE usuarios SET nome = ?, email = ?, nascimento = ?, tipo = ?, faixa_id = ?, ativo = ? WHERE id = ?");
-            mysqli_stmt_bind_param($stmt, "ssssiii", $nome, $email, $nascimento, $tipo, $faixaParam, $ativo, $id);
+            $stmt = mysqli_prepare($conn, "UPDATE usuarios SET nome = ?, email = ?, nascimento = ?, faixa_id = ?, ativo = ? WHERE id = ?");
+            mysqli_stmt_bind_param($stmt, "sssiii", $nome, $email, $nascimento, $faixaParam, $ativo, $id);
         }
 
         if (mysqli_stmt_execute($stmt)) {

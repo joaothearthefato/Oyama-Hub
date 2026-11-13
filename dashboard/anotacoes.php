@@ -70,12 +70,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } elseif ($action === 'excluir' && $id > 0) {
         $stmt = mysqli_prepare($conn, "DELETE FROM anotacoes WHERE id = ? AND usuario_id = ?");
+        if (!$stmt) {
+            error_log("Erro ao preparar exclusão de anotação: " . mysqli_error($conn));
+            header('Location: anotacoes.php?erro=falha_excluir');
+            exit();
+        }
         mysqli_stmt_bind_param($stmt, "ii", $id, $usuario_id);
         if (mysqli_stmt_execute($stmt)) {
+            $excluida = mysqli_stmt_affected_rows($stmt) === 1;
             mysqli_stmt_close($stmt);
-            header('Location: anotacoes.php?sucesso=excluido');
+            header($excluida
+                ? 'Location: anotacoes.php?sucesso=excluido'
+                : 'Location: anotacoes.php?erro=nota_nao_encontrada');
             exit();
         } else {
+            error_log("Erro ao excluir anotação: " . mysqli_stmt_error($stmt));
+            mysqli_stmt_close($stmt);
             header('Location: anotacoes.php?erro=falha_excluir');
             exit();
         }
@@ -311,7 +321,8 @@ if (isset($_GET['sucesso'])) {
                                 class="anot-action-btn btn-del" 
                                 title="Excluir anotação"
                                 aria-label="Excluir anotação <?= htmlspecialchars($a['titulo']) ?>"
-                                onclick="excluirAnotacao(<?= $a['id'] ?>, <?= json_encode($a['titulo']) ?>)"
+                                data-anotacao-id="<?= (int) $a['id'] ?>"
+                                data-anotacao-titulo="<?= htmlspecialchars($a['titulo'], ENT_QUOTES, 'UTF-8') ?>"
                             >
                                 <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="3 6 5 6 21 6"></polyline>
@@ -665,6 +676,8 @@ if (isset($_GET['sucesso'])) {
 
     // Exclusão com Confirmação Interativa
     window.excluirAnotacao = function(id, titulo) {
+        if (!formDelete || !inputDeleteId || !Number.isInteger(id) || id <= 0) return;
+
         const mensagem = `Deseja realmente excluir a anotação "${titulo}"? Esta ação não pode ser desfeita.`;
 
         if (window.AppModal && typeof window.AppModal.confirm === 'function') {
@@ -687,6 +700,14 @@ if (isset($_GET['sucesso'])) {
             }
         }
     };
+
+    anotGrid?.addEventListener('click', (event) => {
+        const botaoExcluir = event.target.closest('.btn-del[data-anotacao-id]');
+        if (!botaoExcluir) return;
+
+        const id = Number.parseInt(botaoExcluir.dataset.anotacaoId, 10);
+        window.excluirAnotacao(id, botaoExcluir.dataset.anotacaoTitulo || '');
+    });
 
     // Filtros e Busca em Tempo Real (Client-Side Instantâneo)
     function aplicarFiltros() {

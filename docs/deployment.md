@@ -9,8 +9,8 @@ Caso seja necessário personalizar as credenciais, altere diretamente o arquivo 
 ## Banco
 
 - Instalação nova: execute `database/schema.sql`.
-- Instalação existente: aplique as migrations em ordem.
-- `legacy/sql/schema.v2.5.sql` é apenas histórico e não deve ser usado em instalações ou migrações atuais.
+- Instalação existente: aplique as migrations em ordem, incluindo `002_remove_professor_account_type.sql` para substituir contas professor/sensei por aluno. O papel `admin` permanece reservado ao painel administrativo.
+- `legacy/sql/schema.v2.5.sql` e `sql/schema.sql` são históricos e não devem ser usados em instalações ou migrações atuais.
 
 ## Apache/XAMPP
 

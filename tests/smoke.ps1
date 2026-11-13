@@ -30,6 +30,7 @@ $required = @(
     'php/redefinir_senha.php',
     'database/schema.sql',
     'database/migrations/001_create_anotacoes.sql',
+    'database/migrations/002_remove_professor_account_type.sql',
     'uploads/perfil/.htaccess'
 )
 foreach ($path in $required) {
@@ -40,5 +41,6 @@ $schema = Get-Content -Raw database/schema.sql
 foreach ($table in @('anotacoes', 'password_resets')) {
     if ($schema -notmatch "CREATE TABLE IF NOT EXISTS $table") { throw "Tabela ausente no schema canônico: $table" }
 }
+if ($schema -notmatch "tipo\s+ENUM\('aluno','admin'\)") { throw 'O schema deve manter apenas contas de aluno e administradores técnicos.' }
 
 Write-Output "SMOKE_OK PHP=$($phpFiles.Count) JS=$($jsFiles.Count)"
