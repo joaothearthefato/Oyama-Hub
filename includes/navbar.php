@@ -40,6 +40,7 @@ if ($currentDir === 'dashboard') {
 <link rel="stylesheet" href="<?= $css_base ?>tokens.css">
 <link rel="stylesheet" href="<?= $css_base ?>navbar.css">
 <link rel="stylesheet" href="<?= $css_base ?>app-modal.css">
+<link rel="stylesheet" href="<?= $css_base ?>internal-redesign.css">
 <script src="<?= $js_modal ?>"></script>
 
 <nav class="navbar-oh" role="navigation" aria-label="Navegação principal">

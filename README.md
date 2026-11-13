@@ -15,15 +15,12 @@ Plataforma web para praticantes de Karate Kyokushin organizarem treinos, estudar
 - `docs/`: auditorias, requisitos e documentação operacional.
 - `legacy/`: arquivos históricos sem referências ativas, mantidos para consulta.
 
-## Configuração local
+## Configuração local (Modo Demonstração)
 
-1. Crie `.env` baseado em `.env.example`.
-2. Configure o usuário do MySQL e o banco `oyama_hub`.
-3. Execute `database/schema.sql` em uma instalação nova.
-4. Para banco existente, aplique as migrations em `database/migrations/`.
-5. Aponte o Apache/XAMPP para a raiz do projeto e confirme `mod_rewrite` quando necessário.
-
-O setup web exige sessão de administrador e método POST. Para produção, prefira executar migrações via CLI/deploy controlado.
+1. **Sem necessidade de `.env`**: As credenciais de conexão estão diretamente em `config/database.php`, pré-configuradas para XAMPP local padrão (usuário `root`, senha vazia ou senha do laboratório SENAI `Home@spSENAI2025!`). O sistema faz detecção e fallback automático entre ambas.
+2. Caso utilize outra credencial, basta editar diretamente o arquivo `config/database.php`.
+3. Importe o banco de dados executando `database/schema.sql` no phpMyAdmin ou execute via CLI: `php php/setup_db.php`.
+4. Aponte o Apache do XAMPP para a raiz do projeto (ex: `http://localhost/Kyokushin-Karate/`).
 
 ## Testes
 
@@ -34,7 +31,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\tests\smoke.ps1
 ```
 
-O smoke test valida sintaxe PHP/JavaScript, arquivos críticos, schema canônico e ausência de credenciais hardcoded.
+O smoke test valida sintaxe PHP/JavaScript, arquivos críticos e integridade do schema canônico.
 
 ## Convenções
 

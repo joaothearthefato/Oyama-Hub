@@ -1,14 +1,16 @@
 # Deploy e operação
 
-## Ambiente
+## Ambiente (Modo Demonstração)
 
-Configure `.env` fora do controle de versão usando `.env.example` como referência. O usuário do banco deve ter apenas as permissões necessárias para a aplicação.
+Para fins didáticos e demonstração prática, as credenciais do banco MySQL estão diretamente centralizadas em `config/database.php`. O sistema possui suporte nativo e fallback automático entre senha padrão vazia do XAMPP e senha de laboratório (`Home@spSENAI2025!`), dispensando o uso de arquivo `.env` para simplificar a apresentação e testes.
+
+Caso seja necessário personalizar as credenciais, altere diretamente o arquivo `config/database.php`.
 
 ## Banco
 
 - Instalação nova: execute `database/schema.sql`.
 - Instalação existente: aplique as migrations em ordem.
-- Não use `sql/schema.sql`; ele foi arquivado como versão histórica.
+- `legacy/sql/schema.v2.5.sql` é apenas histórico e não deve ser usado em instalações ou migrações atuais.
 
 ## Apache/XAMPP
 

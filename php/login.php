@@ -55,6 +55,7 @@ if (isset($_POST["email"])) {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/registerlogin.css">
+  <link rel="stylesheet" href="../css/internal-redesign.css">
   <script>
     (function() {
       var t = localStorage.getItem('oyama-theme');
@@ -105,7 +106,15 @@ if (isset($_POST["email"])) {
 
       <?php if ($recuperacaoSolicitada): ?>
       <div class="auth-alert auth-alert-success" role="status">
-        Se o e-mail estiver cadastrado, enviaremos instruções para redefinir a senha.
+        <span>Se o e-mail estiver cadastrado, as instruções para redefinição foram geradas.</span>
+        <?php if (!empty($_SESSION['demo_reset_link'])): ?>
+          <div style="margin-top: 8px; font-size: 0.85rem; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 6px;">
+            <strong>Demonstração (link gerado):</strong><br>
+            <a href="<?= htmlspecialchars($_SESSION['demo_reset_link']) ?>" style="color: inherit; text-decoration: underline; word-break: break-all;">
+              Clique aqui para abrir o link de redefinição de senha
+            </a>
+          </div>
+        <?php endif; ?>
       </div>
       <?php endif; ?>
 

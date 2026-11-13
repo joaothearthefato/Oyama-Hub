@@ -1,0 +1,260 @@
+/* OYAMA HUB - Shared editorial design for authenticated and account pages */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Crimson+Pro:wght@400;500;600&display=swap');
+
+:root {
+  --color-bg: #15120f;
+  --color-bg-raised: #1c1814;
+  --color-surface: #24201b;
+  --color-surface-2: #2d2822;
+  --color-surface-3: #393229;
+  --color-border: rgba(232, 224, 212, 0.11);
+  --color-border-2: rgba(232, 224, 212, 0.2);
+  --color-text: #e8e0d4;
+  --color-text-2: #b5a898;
+  --color-text-3: #8f8376;
+  --color-text-inv: #15120f;
+  --color-accent: #9e1b1b;
+  --color-accent-2: #b52020;
+  --color-accent-dim: rgba(158, 27, 27, 0.14);
+  --color-accent-rim: rgba(158, 27, 27, 0.28);
+  --font-sans: 'Crimson Pro', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+html.light,
+html.light-mode {
+  --color-bg: #f0ebe3;
+  --color-bg-raised: #e8e0d4;
+  --color-surface: #f7f3ec;
+  --color-surface-2: #e7ded2;
+  --color-surface-3: #d9cec0;
+  --color-border: rgba(31, 26, 21, 0.12);
+  --color-border-2: rgba(31, 26, 21, 0.22);
+  --color-text: #211c17;
+  --color-text-2: #554b40;
+  --color-text-3: #75695d;
+  --color-text-inv: #f0ebe3;
+  --color-accent: #8a1515;
+  --color-accent-2: #a01a1a;
+  --color-accent-dim: rgba(138, 21, 21, 0.09);
+  --color-accent-rim: rgba(138, 21, 21, 0.2);
+  --shadow-sm: 0 2px 8px rgba(48, 36, 24, 0.07);
+  --shadow-md: 0 8px 24px rgba(48, 36, 24, 0.1);
+  --shadow-lg: 0 16px 40px rgba(48, 36, 24, 0.14);
+}
+
+body {
+  background-color: var(--color-bg);
+  background-image: radial-gradient(ellipse at 50% 0, rgba(158, 27, 27, 0.055), transparent 58%);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+html.light body,
+html.light-mode body {
+  background-image: radial-gradient(ellipse at 50% 0, rgba(138, 21, 21, 0.045), transparent 58%);
+}
+
+.page-title,
+.dash-hero-text h1,
+.kpi-val,
+.auth-box-title,
+.auth-panel-quote blockquote {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.navbar-oh {
+  background: rgba(21, 18, 15, 0.96);
+  border-bottom-color: var(--color-border-2);
+}
+
+html.light .navbar-oh {
+  background: rgba(240, 235, 227, 0.96);
+}
+
+.navbar-oh-logo {
+  font-family: var(--font-display);
+  font-size: 25px;
+  letter-spacing: 0.04em;
+}
+
+.navbar-oh-links a {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.navbar-oh-links a::after {
+  height: 1px;
+  transform-origin: left;
+}
+
+.navbar-oh-links a.active::after {
+  opacity: 1;
+}
+
+.nav-theme-btn,
+.nav-logout-btn,
+.navbar-oh-hamburger,
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.dash-hero-cta,
+.auth-submit {
+  border-radius: 2px;
+}
+
+.page-header,
+.dash-hero {
+  border-bottom-color: var(--color-border-2);
+}
+
+.page-title,
+.dash-hero-text h1,
+.auth-box-title {
+  font-weight: 600;
+}
+
+.section-label,
+.dash-hero-tag,
+.form-label,
+.auth-box-eyebrow {
+  letter-spacing: 0.12em;
+}
+
+.card,
+.dash-card,
+.dash-kpis {
+  border-radius: 3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-header,
+.dash-card-header {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.btn-primary,
+.dash-hero-cta,
+.auth-submit {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  transition: background var(--duration-base) var(--ease-default),
+    border-color var(--duration-base) var(--ease-default),
+    box-shadow var(--duration-base) var(--ease-default),
+    transform var(--duration-fast) var(--ease-default);
+}
+
+.btn-primary:hover,
+.dash-hero-cta:hover,
+.auth-submit:hover {
+  background: var(--color-accent-2);
+  border-color: var(--color-accent-2);
+  box-shadow: 0 3px 12px rgba(158, 27, 27, 0.22);
+}
+
+.btn-primary:active,
+.dash-hero-cta:active,
+.auth-submit:active {
+  transform: translateY(1px);
+}
+
+.input,
+.select,
+.textarea,
+.auth-form .form-input {
+  border-radius: 2px;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus,
+.auth-form .form-input:focus {
+  box-shadow: 0 0 0 2px var(--color-accent-dim);
+}
+
+.auth-page {
+  background: var(--color-bg);
+}
+
+.auth-panel {
+  background-color: var(--color-bg-raised);
+  background-image: linear-gradient(145deg, rgba(158, 27, 27, 0.08), transparent 56%);
+}
+
+.auth-panel-quote blockquote {
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.auth-box {
+  animation-duration: 450ms;
+}
+
+.admin-layout {
+  --admin-bg: #15120f;
+  --admin-surface: #1c1814;
+  --admin-surface-hover: #24201b;
+  --admin-card: #24201b;
+  --admin-card-hover: #2d2822;
+  --admin-border: rgba(232, 224, 212, 0.11);
+  --admin-border-focus: rgba(158, 27, 27, 0.5);
+  --admin-red: #9e1b1b;
+  --admin-red-hover: #b52020;
+  --admin-red-glow: 0 0 16px rgba(158, 27, 27, 0.2);
+  --admin-gold: #a8862a;
+  --admin-gold-glow: 0 0 10px rgba(168, 134, 42, 0.22);
+  --admin-text-main: #e8e0d4;
+  --admin-text-muted: #b5a898;
+  --admin-text-dim: #8f8376;
+  --admin-font-heading: 'Cormorant Garamond', Georgia, serif;
+  --admin-font-body: 'Crimson Pro', Georgia, serif;
+}
+
+html.light-mode .admin-layout {
+  --admin-bg: #f0ebe3;
+  --admin-surface: #e8e0d4;
+  --admin-surface-hover: #ded4c7;
+  --admin-card: #f7f3ec;
+  --admin-card-hover: #e7ded2;
+  --admin-border: rgba(31, 26, 21, 0.12);
+  --admin-border-focus: rgba(138, 21, 21, 0.4);
+  --admin-red: #8a1515;
+  --admin-red-hover: #a01a1a;
+  --admin-red-glow: 0 0 14px rgba(138, 21, 21, 0.14);
+  --admin-gold: #80631c;
+  --admin-gold-glow: 0 0 10px rgba(128, 99, 28, 0.18);
+  --admin-text-main: #211c17;
+  --admin-text-muted: #554b40;
+  --admin-text-dim: #75695d;
+}
+
+@media (max-width: 768px) {
+  .navbar-oh-links {
+    background: var(--color-bg-raised);
+    border-bottom-color: var(--color-border-2);
+  }
+
+  .navbar-oh-links a {
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .btn-primary,
+  .dash-hero-cta,
+  .auth-submit,
+  .navbar-oh-links a::after {
+    transition: none;
+  }
+}

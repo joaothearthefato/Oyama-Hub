@@ -1,30 +1,30 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oyama Hub | Organize seu treino de Kyokushin</title>
+  <title>Oyama Hub | Kyokushin Karate — Estudo, Disciplina, Progresso</title>
   <link rel="icon" href="./img/kyokushinicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@400;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/landing-redesign.css">
   <meta name="description"
-    content="Oyama Hub — organize seus treinos de Kyokushin, acompanhe os requisitos de graduação, estude Katas e registre sua evolução.">
+    content="Oyama Hub — organize seus treinos de Kyokushin, acompanhe os requisitos de graduacao, estude Katas e registre sua evolucao.">
   <link rel="canonical" href="./">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Oyama Hub | Organize seu treino de Kyokushin">
-  <meta property="og:description" content="Organize treinos, estude Katas e acompanhe sua evolução no Kyokushin.">
-  <meta property="og:image" content="./img/photo1.webp">
+  <meta property="og:title" content="Oyama Hub | Kyokushin Karate — Estudo, Disciplina, Progresso">
+  <meta property="og:description" content="Organize treinos, estude Katas e acompanhe sua evolucao no Kyokushin.">
+  <meta property="og:image" content="./img/hero_editorial.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Oyama Hub | Organize seu treino de Kyokushin">
-  <meta name="twitter:description" content="Uma plataforma para organizar a prática e o estudo do Kyokushin.">
+  <meta name="twitter:title" content="Oyama Hub | Kyokushin Karate">
+  <meta name="twitter:description" content="Uma plataforma para organizar a pratica e o estudo do Kyokushin.">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"WebSite","name":"Oyama Hub","description":"Plataforma para organizar treinos, estudar Katas e acompanhar a evolução no Karate Kyokushin."}
+    {"@context":"https://schema.org","@type":"WebSite","name":"Oyama Hub","description":"Plataforma para organizar treinos, estudar Katas e acompanhar a evolucao no Karate Kyokushin."}
   </script>
   <script>
     if (localStorage.getItem('oyama-theme') === 'light' || localStorage.getItem('theme') === 'light') {
@@ -33,37 +33,55 @@
   </script>
 </head>
 
-<body>
-  <!-- ── HEADER / NAVBAR ── -->
-  <header>
-    <nav class="navbar" role="navigation" aria-label="Navegação Principal">
+<body class="landing-page">
 
-      <div class="nav-left">
-        <a href="#home" class="nav-logo" aria-label="Ir ao início">
-          <img src="./img/kyokushinicon.png" class="logo" alt="Kyokushin Kanku Logo">
-          <span class="logo-text">OYAMA <span>HUB</span></span>
-        </a>
+  <!-- Reading progress bar -->
+  <div id="lp-progress-bar" aria-hidden="true"></div>
 
-        <button id="theme-toggle" class="theme-btn" aria-label="Alternar tema">
+  <!-- Back to top button -->
+  <button id="lp-back-top" aria-label="Voltar ao inicio da pagina" title="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- ════════════════════════════════════════
+       HEADER / NAVBAR
+  ════════════════════════════════════════ -->
+  <header class="lp-header" role="banner">
+    <nav class="lp-nav lp-container" role="navigation" aria-label="Navegacao Principal">
+
+      <!-- Logo -->
+      <a href="#inicio" class="lp-nav-logo" aria-label="Oyama Hub — ir ao inicio">
+        <img src="./img/kyokushinicon.png" alt="Kanku — simbolo do Kyokushin Karate" class="logo">
+        <div class="lp-logo-mark">
+          <span class="lp-logo-name">OYAMA HUB</span>
+          <span class="lp-logo-sub">Kyokushin Karate</span>
+        </div>
+      </a>
+
+      <!-- Nav links (desktop) -->
+      <div class="lp-nav-links" id="navLinks" role="list">
+        <a href="#inicio" class="lp-nav-link active" role="listitem">Inicio</a>
+        <a href="#filosofia" class="lp-nav-link" role="listitem">Filosofia</a>
+        <a href="#pilares" class="lp-nav-link" role="listitem">Pilares</a>
+        <a href="#graduacao" class="lp-nav-link" role="listitem">Faixas</a>
+        <a href="#equipamentos" class="lp-nav-link" role="listitem">Equipamentos</a>
+        <a href="#dojokun" class="lp-nav-link" role="listitem">Dojo Kun</a>
+        <a href="#contato" class="lp-nav-link" role="listitem">Contato</a>
+      </div>
+
+      <!-- Actions -->
+      <div class="lp-nav-actions">
+        <button id="theme-toggle" class="lp-theme-btn" aria-label="Alternar tema claro e escuro">
           <span class="theme-icon" aria-hidden="true">☀️</span>
           <span class="theme-label">Light</span>
         </button>
-      </div>
-
-      <div class="nav-links" id="navLinks">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">Sobre</a>
-        <a href="#techniques" class="nav-link">Técnicas</a>
-        <a href="#faixas" class="nav-link">Faixas</a>
-        <a href="#training" class="nav-link">Equipamento</a>
-        <a href="#dojokun" class="nav-link">Dojo Kun</a>
-        <a href="#testimonials" class="nav-link">Depoimentos</a>
-      </div>
-
-      <div class="nav-right">
-        <a href="./php/login.php" id="login" class="nav-btn-login">Entrar</a>
-        <a href="./php/registro.php" class="nav-btn-register">Registrar</a>
-        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <a href="./php/login.php" class="lp-nav-btn-login" id="login">Entrar</a>
+        <a href="./php/registro.php" class="lp-nav-btn-register">Registrar</a>
+        <button class="lp-hamburger" id="hamburgerBtn" aria-label="Abrir menu de navegacao" aria-expanded="false"
+          aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -73,653 +91,653 @@
 
   <main>
 
-    <!-- ── HERO SECTION ── -->
-    <section id="home" class="hero-section">
-      <div class="hero-ambient-glow" aria-hidden="true"></div>
+    <!-- ════════════════════════════════════════
+         SECTION 1 — HERO
+    ════════════════════════════════════════ -->
+    <section id="inicio" class="lp-hero" aria-label="Apresentacao do Oyama Hub">
+      <div class="lp-hero-bg" aria-hidden="true"></div>
 
-      <div class="hero-container container">
-        <div class="hero-content">
+      <div class="lp-hero-inner lp-container">
 
-          <div class="hero-badge">
-            <span class="pulse-dot"></span>
-            <span>ORGANIZAÇÃO E ESTUDO PARA O SEU DOJO</span>
+        <!-- Content side -->
+        <div class="lp-hero-content">
+
+          <div class="lp-hero-eyebrow">
+            <span class="lp-hero-eyebrow-line" aria-hidden="true"></span>
+            <span class="lp-hero-eyebrow-text">Karate Kyokushin · Organização e Estudo</span>
           </div>
 
-          <h1 class="hero-title">
-            TREINE COM MÉTODO<br>
-            <span class="text-accent">NO KYOKUSHIN</span>
+          <h1 class="lp-hero-title">
+            <span class="lp-title-kyu">O Caminho da Força Máxima</span>
+            <span class="lp-title-main">
+              <em>Um</em> dojo<br>para <span class="lp-title-em">estudar</span>
+            </span>
           </h1>
 
-          <p class="hero-subtitle">
-            O Oyama Hub ajuda você a organizar a rotina do dojo, estudar os Katas e acompanhar o que precisa treinar
-            em cada etapa da graduação.
+          <p class="lp-hero-desc">
+            O Oyama Hub organiza sua rotina de treinos, mapeia os requisitos de cada faixa
+            e oferece um espaço estruturado para estudar o Kyokushin com seriedade.
           </p>
 
-          <div class="hero-cta-group">
-            <a href="./php/registro.php" class="btn-primary hero-btn">
+          <div class="lp-hero-cta">
+            <a href="./php/registro.php" class="lp-btn-primary">
               <span>Conhecer a plataforma</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="https://www.youtube.com/watch?v=viLy-JlkTCw" class="btn-secondary hero-btn" target="_blank"
-              rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                <polygon points="5 3 19 12 5 21 5 3" />
-              </svg>
-              <span>Ver o Kyokushin em prática</span>
+            <a href="#filosofia" class="lp-btn-secondary">
+              <span>A filosofia do dojo</span>
             </a>
           </div>
 
-          <!-- Mini KPIs no Hero -->
-          <div class="hero-stats">
-            <div class="hero-stat-item">
-              <span class="stat-number">100%</span>
-              <span class="stat-label">Treino com contato</span>
+          <div class="lp-hero-meta" role="group" aria-label="Informacoes sobre o Kyokushin">
+            <div class="lp-hero-meta-item">
+              <span class="lp-meta-value">100%</span>
+              <span class="lp-meta-label">Contato real no Kumite</span>
             </div>
-            <div class="hero-stat-divider"></div>
-            <div class="hero-stat-item">
-              <span class="stat-number">15+</span>
-              <span class="stat-label">Katas para estudar</span>
+            <span class="lp-hero-meta-sep" aria-hidden="true"></span>
+            <div class="lp-hero-meta-item">
+              <span class="lp-meta-value">15+</span>
+              <span class="lp-meta-label">Katas no curriculo</span>
             </div>
-            <div class="hero-stat-divider"></div>
-            <div class="hero-stat-item">
-              <span class="stat-number">11 Kyu</span>
-              <span class="stat-label">Etapas de graduação</span>
+            <span class="lp-hero-meta-sep" aria-hidden="true"></span>
+            <div class="lp-hero-meta-item">
+              <span class="lp-meta-value">11 Kyu</span>
+              <span class="lp-meta-label">Etapas ate o Shodan</span>
             </div>
           </div>
 
         </div>
 
-        <!-- Hero Visual / Card Interativo -->
-        <div class="hero-visual">
-          <div class="hero-card-frame">
-            <img src="./img/photo1.webp" alt="Dois praticantes durante um treino de Kumite Kyokushin" class="hero-karateka-img">
-            <div class="hero-card-overlay"></div>
+        <!-- Visual side -->
+        <div class="lp-hero-visual">
 
-            <!-- Chips Flutuantes Interativos -->
-            <div class="floating-chip chip-top">
-              <div class="chip-icon">🥋</div>
-              <div class="chip-text">
-                <strong>Faixa Preta · 1º Dan</strong>
-                <span>Yudansha · estudo contínuo</span>
-              </div>
-            </div>
-
-            <div class="floating-chip chip-bottom">
-              <div class="chip-icon">🔥</div>
-              <div class="chip-text">
-                <strong>Rotina de treino registrada</strong>
-                <span>Constância que você consegue acompanhar</span>
-              </div>
-            </div>
-
-            <div class="hero-kanji-watermark" aria-hidden="true">極真</div>
+          <!-- SVG Seal decoration -->
+          <div class="lp-hero-seal" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="30" stroke="#9e1b1b" stroke-width="1" opacity="0.6" />
+              <circle cx="32" cy="32" r="26" stroke="#9e1b1b" stroke-width="0.5" opacity="0.4" />
+              <text x="32" y="28" text-anchor="middle" font-family="serif" font-size="10" fill="#9e1b1b"
+                opacity="0.8">極</text>
+              <text x="32" y="42" text-anchor="middle" font-family="serif" font-size="10" fill="#9e1b1b"
+                opacity="0.8">真</text>
+            </svg>
           </div>
+
+          <div class="lp-hero-img-frame">
+            <img src="./img/hero_editorial.jpg"
+              alt="Praticante de Kyokushin Karate em postura de combate, dojo em penumbra" class="lp-hero-photo"
+              loading="eager">
+            <span class="lp-hero-img-caption" aria-hidden="true">Kyokushin · O caminho da forca maxima</span>
+          </div>
+
         </div>
 
       </div>
     </section>
 
+    <!-- ════════════════════════════════════════
+         SECTION 2 — FILOSOFIA / MESTRE OYAMA
+    ════════════════════════════════════════ -->
+    <section id="filosofia" class="lp-section" aria-labelledby="filosofia-title">
+      <div class="lp-container">
+        <div class="lp-philosophy-inner">
 
-    <!-- ── SEÇÃO SOBRE (BENTO GRID) ── -->
-    <section id="about" class="about-section container">
+          <!-- Left: text -->
+          <div>
+            <p class="lp-section-label">Historia e Principios</p>
+            <h2 id="filosofia-title" class="lp-section-heading">
+              O que orienta<br><em>o Kyokushin</em>
+            </h2>
 
-      <div class="section-header-center">
-        <span class="section-eyebrow">HISTÓRIA E PRINCÍPIOS</span>
-        <h2 class="section-title">O que orienta o Kyokushin</h2>
-        <p class="section-desc">O Kyokushin combina treino físico exigente, técnica, respeito e presença. O Oyama Hub
-          reúne esses elementos em um espaço para estudar e organizar a prática.</p>
-      </div>
+            <p class="lp-philosophy-text reveal">
+              Fundado por Masutatsu Oyama em 1964, o Kyokushin — literalmente
+              <em>a verdade absoluta</em> — nasceu de uma visao simples e exigente:
+              o karate precisa ser testado em contato real.
+            </p>
 
-      <div class="about-bento-grid">
-
-        <!-- Card Mestre Oyama -->
-        <div class="bento-card bento-founder">
-          <div class="bento-founder-media">
-            <img src="./img/oyama.webp" alt="Sosai Masutatsu Oyama, fundador do Kyokushin Karate" loading="lazy">
-          </div>
-          <div class="bento-founder-info">
-            <span class="tag-gold">SOSAI · FUNDADOR</span>
-            <h3>Masutatsu Oyama (1923–1994)</h3>
-            <blockquote class="founder-quote">
-              "Mil dias de treino para construir a base; dez mil dias para aperfeiçoar a técnica."
+            <blockquote class="lp-philosophy-quote reveal reveal-delay-1">
+              <p>"Mil dias de treino para construir a base; dez mil dias para aperfeicoar a tecnica."</p>
+              <cite>Masutatsu Oyama, Sosai — Fundador do Kyokushin</cite>
             </blockquote>
-            <p>
-              Masutatsu Oyama estruturou o Kyokushin com atenção à prática, ao condicionamento e ao caráter. No dojo,
-              a técnica é construída com repetição, correção e respeito pelos companheiros de treino.
+
+            <p class="lp-philosophy-text reveal reveal-delay-2">
+              O Oyama Hub foi construido com essa filosofia como referencia: um espaco
+              para estudar com intencao, registrar o progresso com honestidade e
+              chegar ao dojo com clareza sobre o que treinar.
             </p>
           </div>
-        </div>
 
-        <!-- 3 Pilares -->
-        <div class="bento-card bento-pillar">
-          <div class="pillar-icon">👊</div>
-          <span class="pillar-tag">PILAR 01</span>
-          <h4>Kihon (基本)</h4>
-          <p>O trabalho de base: postura, deslocamento, respiração e execução correta. A repetição transforma cada
-            movimento em uma resposta mais precisa.</p>
-        </div>
-
-        <div class="bento-card bento-pillar">
-          <div class="pillar-icon">🥋</div>
-          <span class="pillar-tag">PILAR 02</span>
-          <h4>Kata (型)</h4>
-          <p>Sequências que organizam deslocamento, defesa, ataque e respiração. No Kata, você estuda ritmo, direção e
-            qualidade técnica em cada passagem.</p>
-        </div>
-
-        <div class="bento-card bento-pillar">
-          <div class="pillar-icon">⚡</div>
-          <span class="pillar-tag">PILAR 03</span>
-          <h4>Kumite (組手)</h4>
-          <p>Prática com contato e controle, na qual distância, tempo, guarda e condicionamento são colocados à prova
-            com segurança e respeito.</p>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ── SEÇÃO TÉCNICAS INTERATIVAS ── -->
-    <section id="techniques" class="techniques-section container">
-
-      <div class="section-header-center">
-        <span class="section-eyebrow">ESTUDO TÉCNICO</span>
-        <h2 class="section-title">Revise os fundamentos</h2>
-        <p class="section-desc">Consulte os principais movimentos do Kyokushin, filtre por categoria e relembre os
-          pontos de execução antes do próximo treino.</p>
-      </div>
-
-      <!-- Filtros de Técnicas -->
-      <div class="tech-filter-bar" role="tablist" aria-label="Filtro de categorias de técnicas">
-        <button class="tech-filter-btn active" data-category="todos" role="tab" aria-selected="true" aria-controls="techGrid">Todas</button>
-        <button class="tech-filter-btn" data-category="chute" role="tab" aria-selected="false" aria-controls="techGrid">Chutes (Geri)</button>
-        <button class="tech-filter-btn" data-category="soco" role="tab" aria-selected="false" aria-controls="techGrid">Socos (Tsuki)</button>
-        <button class="tech-filter-btn" data-category="joelho-defesa" role="tab" aria-selected="false" aria-controls="techGrid">Joelhos &
-          Defesas</button>
-        <button class="tech-filter-btn" data-category="esquiva" role="tab" aria-selected="false" aria-controls="techGrid">Esquivas
-          (Sabaki)</button>
-      </div>
-
-      <!-- Grid de Técnicas -->
-      <div class="technique-grid" id="techGrid" role="tabpanel" aria-label="Técnicas filtradas">
-
-        <article class="technique-card" data-cat="chute">
-          <div class="tech-card-header">
-            <span class="tech-kanji">前蹴り</span>
-            <span class="tech-zone chudan">Chudan</span>
-          </div>
-          <h3 class="tech-title">Mae Geri</h3>
-          <span class="tech-subtitle">Chute frontal</span>
-          <p class="tech-desc">Chute direto executado com o metatarso (Chusoku). No estudo, observe a elevação do
-            joelho, o alinhamento do quadril e o retorno da perna.</p>
-          <div class="tech-tip">
-            <span class="tip-label">💡 Dica do Sensei:</span>
-            <p>Suba o joelho antes de estender a perna e mantenha a base estável durante o movimento.</p>
-          </div>
-        </article>
-
-        <article class="technique-card" data-cat="chute">
-          <div class="tech-card-header">
-            <span class="tech-kanji">下段回蹴</span>
-            <span class="tech-zone gedan">Gedan</span>
-          </div>
-          <h3 class="tech-title">Gedan Mawashi Geri</h3>
-          <span class="tech-subtitle">Chute circular baixo</span>
-          <p class="tech-desc">Chute circular direcionado à coxa com a tíbia (Sune). Trabalha distância, equilíbrio e
-            capacidade de manter a base durante a troca.</p>
-          <div class="tech-tip">
-            <span class="tip-label">💡 Dica do Sensei:</span>
-            <p>Coordene o giro do quadril com o pé de apoio e retorne a perna sem perder a postura.</p>
-          </div>
-        </article>
-
-        <article class="technique-card" data-cat="soco">
-          <div class="tech-card-header">
-            <span class="tech-kanji">逆突き</span>
-            <span class="tech-zone chudan">Chudan</span>
-          </div>
-          <h3 class="tech-title">Gyaku Zuki</h3>
-          <span class="tech-subtitle">Soco reverso</span>
-          <p class="tech-desc">Soco com o punho oposto à perna avançada. A força passa pelo apoio no solo, pela rotação
-            do quadril e pelo alinhamento do Seiken.</p>
-          <div class="tech-tip">
-            <span class="tip-label">💡 Dica do Sensei:</span>
-            <p>Use o apoio do pé traseiro e mantenha ombro, cotovelo e punho alinhados na finalização.</p>
-          </div>
-        </article>
-
-        <article class="technique-card" data-cat="chute">
-          <div class="tech-card-header">
-            <span class="tech-kanji">上段回蹴</span>
-            <span class="tech-zone jodan">Jodan</span>
-          </div>
-          <h3 class="tech-title">Mawashi Geri</h3>
-          <span class="tech-subtitle">Chute circular alto</span>
-          <p class="tech-desc">Variação do Mawashi Geri direcionada à linha alta. Exige mobilidade, controle do quadril
-            e atenção ao retorno da perna para recompor a guarda.</p>
-          <div class="tech-tip">
-            <span class="tip-label">💡 Dica do Sensei:</span>
-            <p>Treine a abertura na linha média, mantendo o olhar e a mão de guarda até completar a trajetória.</p>
-          </div>
-        </article>
-
-        <article class="technique-card" data-cat="joelho-defesa">
-          <div class="tech-card-header">
-            <span class="tech-kanji">膝蹴り</span>
-            <span class="tech-zone chudan">Chudan / Jodan</span>
-          </div>
-          <h3 class="tech-title">Hiza Geri</h3>
-          <span class="tech-subtitle">Joelho de curta distância</span>
-          <p class="tech-desc">Técnica usada em curta distância para trabalhar base, postura e controle do espaço. O
-            objetivo é executar com equilíbrio e sem comprometer a própria guarda.</p>
-          <div class="tech-tip">
-            <span class="tip-label">💡 Dica do Sensei:</span>
-            <p>Mantenha o pé relaxado, eleve o joelho com o tronco organizado e volte rapidamente à base.</p>
-          </div>
-        </article>
-
-        <article class="technique-card" data-cat="soco">
-          <div class="tech-card-header">
-            <span class="tech-kanji">突き連打</span>
-            <span class="tech-zone chudan">Chudan</span>
-          </div>
-          <h3 class="tech-title">Seiken Tsuki</h3>
-          <span class="tech-subtitle">Sequência de socos diretos</span>
-          <p class="tech-desc">Combinação de Tsuki executada com ritmo, distância e respiração. O treino desenvolve
-            coordenação e capacidade de manter a técnica sob esforço.</p>
-          <div class="tech-tip">
-            <span class="tip-label">💡 Dica do Sensei:</span>
-            <p>Solte o ar na execução, alterne os braços com controle e não deixe o cotovelo abrir.</p>
-          </div>
-        </article>
-
-        <article class="technique-card" data-cat="esquiva">
-          <div class="tech-card-header">
-            <span class="tech-kanji">体捌き</span>
-            <span class="tech-zone neutro">Evasão</span>
-          </div>
-          <h3 class="tech-title">Sabaki (Tai Sabaki)</h3>
-          <span class="tech-subtitle">Movimentação e ângulo</span>
-          <p class="tech-desc">Deslocamento para sair da linha de ataque, criar um ângulo melhor e manter condições
-            de defesa e contra-ataque.</p>
-          <div class="tech-tip">
-            <span class="tip-label">💡 Dica do Sensei:</span>
-            <p>Treine o passo diagonal sem cruzar os pés e mantenha a distância que permite responder com equilíbrio.</p>
-          </div>
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- ── SEÇÃO EXPLORADOR DE FAIXAS INTERATIVO ── -->
-    <section id="faixas" class="faixas-section container">
-
-      <div class="section-header-center">
-        <span class="section-eyebrow">ACOMPANHE SUA GRADUAÇÃO</span>
-        <h2 class="section-title">O que estudar em cada faixa</h2>
-        <p class="section-desc">Consulte os conteúdos, Katas, fundamentos e referências de treino associados a cada
-          graduação. Use o guia como apoio para conversar com seu Sensei e planejar a próxima etapa.</p>
-      </div>
-
-      <!-- Seletor de Faixas (Tabs) -->
-      <div class="belt-selector-nav" id="beltNav" role="tablist" aria-label="Selecionar faixa">
-        <button type="button" class="belt-nav-item active" data-belt="branca" role="tab" aria-selected="true">
-          <span class="belt-indicator belt-branca"></span>
-          <span class="belt-nav-text">
-            <span class="belt-nav-name">Branca</span>
-            <span class="belt-nav-kyu">11º Kyu</span>
-          </span>
-        </button>
-        <button type="button" class="belt-nav-item" data-belt="laranja" role="tab" aria-selected="false">
-          <span class="belt-indicator belt-laranja"></span>
-          <span class="belt-nav-text">
-            <span class="belt-nav-name">Laranja</span>
-            <span class="belt-nav-kyu">10º–9º Kyu</span>
-          </span>
-        </button>
-        <button type="button" class="belt-nav-item" data-belt="azul" role="tab" aria-selected="false">
-          <span class="belt-indicator belt-azul"></span>
-          <span class="belt-nav-text">
-            <span class="belt-nav-name">Azul</span>
-            <span class="belt-nav-kyu">8º–7º Kyu</span>
-          </span>
-        </button>
-        <button type="button" class="belt-nav-item" data-belt="amarela" role="tab" aria-selected="false">
-          <span class="belt-indicator belt-amarela"></span>
-          <span class="belt-nav-text">
-            <span class="belt-nav-name">Amarela</span>
-            <span class="belt-nav-kyu">6º–5º Kyu</span>
-          </span>
-        </button>
-        <button type="button" class="belt-nav-item" data-belt="verde" role="tab" aria-selected="false">
-          <span class="belt-indicator belt-verde"></span>
-          <span class="belt-nav-text">
-            <span class="belt-nav-name">Verde</span>
-            <span class="belt-nav-kyu">4º–3º Kyu</span>
-          </span>
-        </button>
-        <button type="button" class="belt-nav-item" data-belt="marrom" role="tab" aria-selected="false">
-          <span class="belt-indicator belt-marrom"></span>
-          <span class="belt-nav-text">
-            <span class="belt-nav-name">Marrom</span>
-            <span class="belt-nav-kyu">2º Kyu</span>
-          </span>
-        </button>
-        <button type="button" class="belt-nav-item" data-belt="marrom-preta" role="tab" aria-selected="false">
-          <span class="belt-indicator belt-marrom-preta"></span>
-          <span class="belt-nav-text">
-            <span class="belt-nav-name">Marrom / Preta</span>
-            <span class="belt-nav-kyu">1º Kyu</span>
-          </span>
-        </button>
-        <button type="button" class="belt-nav-item" data-belt="preta" role="tab" aria-selected="false">
-          <span class="belt-indicator belt-preta"></span>
-          <span class="belt-nav-text">
-            <span class="belt-nav-name">Preta</span>
-            <span class="belt-nav-kyu">1º Dan</span>
-          </span>
-        </button>
-      </div>
-
-      <!-- Display Interativo da Faixa Ativa -->
-      <div class="belt-showcase-card" id="beltShowcase" role="tabpanel" aria-label="Detalhes da graduação selecionada">
-
-        <div class="belt-visual-col">
-          <div class="belt-graphic-wrapper">
-            <div class="belt-strap belt-branca" id="beltGraphic">
-              <div class="belt-tip-wrap" id="beltTipWrap">
-                <div class="belt-tip-stitch"></div>
-              </div>
-              <div class="belt-kanji-embroidery">極真会館</div>
-              <div class="belt-stripes-container" id="beltStripes"></div>
+          <!-- Right: portrait -->
+          <div class="lp-philosophy-media reveal reveal-right">
+            <img src="./img/oyama.webp" alt="Sosai Masutatsu Oyama, fundador do Kyokushin Karate (1923–1994)"
+              class="lp-oyama-portrait" loading="lazy">
+            <div class="lp-portrait-caption" aria-hidden="true">
+              <span class="lp-portrait-caption-line"></span>
+              <span class="lp-portrait-caption-text">Sosai Masutatsu Oyama · 1923–1994</span>
+              <span class="lp-portrait-caption-line"></span>
             </div>
           </div>
-          <div class="belt-symbolic-element" id="beltElement">Base: começo e adaptação</div>
+
         </div>
+      </div>
+    </section>
 
-        <div class="belt-info-col">
-          <div class="belt-level-header">
-            <span class="belt-badge-kyu" id="beltKyu">11º Kyu (Mu-Kyu)</span>
-            <h3 class="belt-name-title" id="beltTitle">Faixa Branca</h3>
+    <!-- ════════════════════════════════════════
+         SECTION 3 — TRES PILARES
+    ════════════════════════════════════════ -->
+    <section id="pilares" class="lp-section lp-pillars-section" aria-labelledby="pilares-title">
+      <div class="lp-container">
+
+        <div class="lp-pillars-header">
+          <div>
+            <p class="lp-section-label">Os Tres Pilares</p>
+            <h2 id="pilares-title" class="lp-section-heading reveal">
+              Kihon.<br><em>Kata. Kumite.</em>
+            </h2>
           </div>
-
-          <p class="belt-philosophical-desc" id="beltPhilosophy">
-            É o começo da prática. O aluno aprende a etiqueta do dojo, a postura de respeito (Rei), a base dos
-            deslocamentos e a forma correta de executar os movimentos.
+          <p class="lp-pillars-header-right reveal reveal-right">
+            O Kyokushin nao separa tecnica de carater. Os tres pilares organizam
+            a pratica do mais basico ao mais complexo — e cada um deles exige
+            atencao, repeticao e presenca.
           </p>
+        </div>
 
-          <div class="belt-specs-grid">
-            <div class="belt-spec-item">
-              <span class="spec-label">Katas Principais</span>
-              <strong id="beltKatas">Taikyoku Sono Ichi, Taikyoku Sono Ni</strong>
-            </div>
-            <div class="belt-spec-item">
-                <span class="spec-label">Referência de prática</span>
-                <strong id="beltTime">3 a 6 meses de treino constante</strong>
-            </div>
-            <div class="belt-spec-item">
-              <span class="spec-label">Foco Técnico</span>
-              <strong id="beltFocus">Posturas básicas (Zenkutsu Dachi), Seiken Tsuki, Mae Geri</strong>
-            </div>
-            <div class="belt-spec-item">
-                <span class="spec-label">Preparação física</span>
-              <strong id="beltConditioning">Flexibilidade de base, 20 flexões, 25 abdominais</strong>
-            </div>
-          </div>
+        <!-- Pillar tabs -->
+        <div class="lp-pillars-track" role="tablist" aria-label="Pilares do Kyokushin">
+
+          <button class="lp-pillar is-active reveal" data-pillar="kihon" role="tab" aria-selected="true"
+            aria-controls="pillar-panel-kihon" id="pillar-tab-kihon">
+            <span class="lp-pillar-num" aria-hidden="true">Hitotsu</span>
+            <span class="lp-pillar-name">Kihon</span>
+            <span class="lp-pillar-name-jp">基本</span>
+            <p class="lp-pillar-short">
+              O trabalho de base: postura, deslocamento, respiracao e execucao correta.
+              A repeticao transforma cada movimento em resposta mais precisa.
+            </p>
+            <span class="lp-pillar-toggle" aria-hidden="true">
+              <span class="lp-pillar-toggle-icon">+</span>
+              <span>Ver mais</span>
+            </span>
+          </button>
+
+          <button class="lp-pillar reveal reveal-delay-1" data-pillar="kata" role="tab" aria-selected="false"
+            aria-controls="pillar-panel-kata" id="pillar-tab-kata">
+            <span class="lp-pillar-num" aria-hidden="true">02</span>
+            <span class="lp-pillar-name">Kata</span>
+            <span class="lp-pillar-name-jp">型</span>
+            <p class="lp-pillar-short">
+              Sequencias que organizam deslocamento, defesa, ataque e respiracao.
+              No Kata, voce estuda ritmo, direcao e qualidade tecnica em cada passagem.
+            </p>
+            <span class="lp-pillar-toggle" aria-hidden="true">
+              <span class="lp-pillar-toggle-icon">+</span>
+              <span>Ver mais</span>
+            </span>
+          </button>
+
+          <button class="lp-pillar reveal reveal-delay-2" data-pillar="kumite" role="tab" aria-selected="false"
+            aria-controls="pillar-panel-kumite" id="pillar-tab-kumite">
+            <span class="lp-pillar-num" aria-hidden="true">03</span>
+            <span class="lp-pillar-name">Kumite</span>
+            <span class="lp-pillar-name-jp">組手</span>
+            <p class="lp-pillar-short">
+              Pratica com contato e controle, na qual distancia, tempo, guarda e
+              condicionamento sao colocados a prova com seguranca e respeito.
+            </p>
+            <span class="lp-pillar-toggle" aria-hidden="true">
+              <span class="lp-pillar-toggle-icon">+</span>
+              <span>Ver mais</span>
+            </span>
+          </button>
 
         </div>
 
-      </div>
+        <!-- Expanded panel (shared, content changes) -->
+        <div class="lp-pillars-panel" id="pillars-panel" role="tabpanel" aria-live="polite">
+          <div class="lp-pillars-panel-inner">
+            <div class="lp-panel-cell">
+              <span class="lp-panel-cell-label" id="panel-label-1">O que voce aprende</span>
+              <p class="lp-panel-cell-text" id="panel-text-1"></p>
+            </div>
+            <div class="lp-panel-cell">
+              <span class="lp-panel-cell-label" id="panel-label-2">Como praticar</span>
+              <p class="lp-panel-cell-text" id="panel-text-2"></p>
+            </div>
+            <div class="lp-panel-cell">
+              <span class="lp-panel-cell-label" id="panel-label-3">No Oyama Hub</span>
+              <p class="lp-panel-cell-text" id="panel-text-3"></p>
+            </div>
+          </div>
+        </div>
 
+      </div>
     </section>
 
-
-    <!-- ── SEÇÃO EQUIPAMENTO OFICIAL ── -->
-    <section id="training" class="gear-section container">
-
-      <div class="section-header-center">
-        <span class="section-eyebrow">EQUIPAMENTO DE TREINO</span>
-        <h2 class="section-title">O que levar para o dojo</h2>
-        <p class="section-desc">Kimono, faixa e proteções adequadas ajudam a treinar com liberdade e segurança. Veja
-          a função de cada item e os cuidados básicos antes de comprar.</p>
-      </div>
-
-      <div class="gear-grid">
-
-        <div class="gear-card">
-          <div class="gear-media">
-            <img src="img/kimono.webp" alt="Karategi de lona pesada oficial do Kyokushin" loading="lazy">
+    <!-- ════════════════════════════════════════
+         SECTION 4 — GRADUAÇÃO
+    ════════════════════════════════════════ -->
+    <section id="graduacao" class="lp-section lp-graduation-section" aria-labelledby="graduacao-title">
+      <div class="lp-container">
+        <div class="lp-graduation-heading">
+          <div>
+            <p class="lp-section-label">O caminho da graduação</p>
+            <h2 id="graduacao-title" class="lp-section-heading reveal">Uma faixa.<br><em>Um novo começo.</em></h2>
           </div>
-          <div class="gear-content">
-            <span class="gear-tag">VESTIMENTA TRADICIONAL</span>
-            <h3>Karategi (空手着)</h3>
-            <p>O Karategi de algodão resistente acompanha a rotina de treinos e permite movimentação nos golpes, Katas
-              e exercícios de contato. Confira a orientação do seu dojo sobre modelo e gramatura.</p>
-            <ul class="gear-features">
-              <li>✓ Corte que permite movimentação dos braços</li>
-              <li>✓ Costuras reforçadas para a rotina de treino</li>
-              <li>✓ Tecido resistente e fácil de cuidar</li>
-            </ul>
-          </div>
+          <p class="lp-graduation-intro reveal reveal-right">
+            Explore as etapas de graduação e os conteúdos associados a cada nível. Os requisitos e o tempo de prática
+            variam conforme a organização e a orientação do dojo.
+          </p>
         </div>
 
-        <div class="gear-card">
-          <div class="gear-media">
-            <img src="img/faixa.webp" alt="Faixa Obi do Karate Kyokushin" loading="lazy">
-          </div>
-          <div class="gear-content">
-            <span class="gear-tag">GRADUAÇÃO & HONRA</span>
-            <h3>Obi (帯 - Faixa)</h3>
-            <p>O Obi identifica a graduação e acompanha a prática diária. Mais importante que a aparência é usá-lo bem
-              amarrado, cuidar do material e respeitar o significado da etapa em que você está.</p>
-            <ul class="gear-features">
-              <li>✓ Tamanho adequado ao corpo</li>
-              <li>✓ Cor e graduação definidas pelo dojo</li>
-              <li>✓ Amarração firme sem limitar a respiração</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="gear-card gear-card-protection">
-          <div class="gear-media">
-            <img src="img/protetores.webp" alt="Protetores de canela, peito do pé e coquilha" loading="lazy">
-          </div>
-          <div class="gear-content">
-            <span class="gear-tag">SEGURANÇA NO DOJO</span>
-            <h3>Protetores Oficiais</h3>
-            <p>Em treinos de Kumite, use os protetores indicados pelo dojo para reduzir impactos e manter a prática
-              segura. O equipamento não substitui controle, distância e orientação do Sensei.</p>
-            <ul class="gear-features">
-              <li>✓ Tamanho e ajuste corretos</li>
-              <li>✓ Proteção para canela e peito do pé</li>
-              <li>✓ Uso conforme a regra do treino ou exame</li>
-            </ul>
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- ── SEÇÃO DOJO KUN ── -->
-    <section id="dojokun" class="dojokun-section container">
-
-      <div class="section-header-center">
-        <span class="section-eyebrow">DOJO KUN</span>
-        <h2 class="section-title">Juramento do Kyokushin Karate</h2>
-        <p class="section-desc">O Dojo Kun resume atitudes que orientam a prática: treinar com seriedade, respeitar o
-          dojo e levar disciplina para a vida diária.</p>
-      </div>
-
-      <div class="dojokun-scroll">
-
-        <div class="dojokun-list" id="dojoKunList">
-          <button class="dojokun-item active" data-precept="1">
-            <span class="precept-num">1</span>
-            <span class="precept-title">Treinaremos o coração e o corpo com firmeza, construindo estabilidade para lidar melhor com as dificuldades.</span>
+        <div class="lp-belt-tabs reveal" role="tablist" aria-label="Etapas de graduação">
+          <button type="button" class="lp-belt-tab is-active" id="lp-belt-tab-branca" role="tab" aria-selected="true"
+            aria-controls="lp-belt-showcase" data-belt="branca">
+            <span class="lp-belt-swatch belt-branca" aria-hidden="true"></span><span>Branca</span>
           </button>
-          <button class="dojokun-item" data-precept="2">
-            <span class="precept-num">2</span>
-            <span class="precept-title">Buscaremos compreender o sentido do Kyokushin Karate, para que a prática melhore nossa atenção e nossas escolhas.</span>
+          <button type="button" class="lp-belt-tab" id="lp-belt-tab-laranja" role="tab" aria-selected="false"
+            aria-controls="lp-belt-showcase" data-belt="laranja" tabindex="-1">
+            <span class="lp-belt-swatch belt-laranja" aria-hidden="true"></span><span>Laranja</span>
           </button>
-          <button class="dojokun-item" data-precept="3">
-            <span class="precept-num">3</span>
-            <span class="precept-title">Com disposição e constância, cultivaremos a capacidade de contribuir com o treino e com os companheiros.</span>
+          <button type="button" class="lp-belt-tab" id="lp-belt-tab-azul" role="tab" aria-selected="false"
+            aria-controls="lp-belt-showcase" data-belt="azul" tabindex="-1">
+            <span class="lp-belt-swatch belt-azul" aria-hidden="true"></span><span>Azul</span>
           </button>
-          <button class="dojokun-item" data-precept="4">
-            <span class="precept-num">4</span>
-            <span class="precept-title">Respeitaremos as regras de cortesia, ouviremos os mais experientes e evitaremos o uso irresponsável da força.</span>
+          <button type="button" class="lp-belt-tab" id="lp-belt-tab-amarela" role="tab" aria-selected="false"
+            aria-controls="lp-belt-showcase" data-belt="amarela" tabindex="-1">
+            <span class="lp-belt-swatch belt-amarela" aria-hidden="true"></span><span>Amarela</span>
           </button>
-          <button class="dojokun-item" data-precept="5">
-            <span class="precept-num">5</span>
-            <span class="precept-title">Manteremos nossos princípios e praticaremos a humildade, independentemente da graduação alcançada.</span>
+          <button type="button" class="lp-belt-tab" id="lp-belt-tab-verde" role="tab" aria-selected="false"
+            aria-controls="lp-belt-showcase" data-belt="verde" tabindex="-1">
+            <span class="lp-belt-swatch belt-verde" aria-hidden="true"></span><span>Verde</span>
           </button>
-          <button class="dojokun-item" data-precept="6">
-            <span class="precept-num">6</span>
-            <span class="precept-title">Buscaremos conhecimento e preparo físico sem perder de vista o que realmente importa no caminho.</span>
+          <button type="button" class="lp-belt-tab" id="lp-belt-tab-marrom" role="tab" aria-selected="false"
+            aria-controls="lp-belt-showcase" data-belt="marrom" tabindex="-1">
+            <span class="lp-belt-swatch belt-marrom" aria-hidden="true"></span><span>Marrom</span>
           </button>
-          <button class="dojokun-item" data-precept="7">
-            <span class="precept-num">7</span>
-            <span class="precept-title">Ao longo da vida, usaremos a disciplina do Kyokushin Karate para agir com mais presença, responsabilidade e respeito.</span>
+          <button type="button" class="lp-belt-tab" id="lp-belt-tab-marrom-preta" role="tab" aria-selected="false"
+            aria-controls="lp-belt-showcase" data-belt="marrom-preta" tabindex="-1">
+            <span class="lp-belt-swatch belt-marrom-preta" aria-hidden="true"></span><span>Marrom / ponta preta</span>
+          </button>
+          <button type="button" class="lp-belt-tab" id="lp-belt-tab-preta" role="tab" aria-selected="false"
+            aria-controls="lp-belt-showcase" data-belt="preta" tabindex="-1">
+            <span class="lp-belt-swatch belt-preta" aria-hidden="true"></span><span>Preta</span>
           </button>
         </div>
 
-      </div>
+        <div class="lp-belt-showcase reveal" id="lp-belt-showcase" role="tabpanel" tabindex="0"
+          aria-labelledby="lp-belt-tab-branca">
+          <div class="lp-belt-material">
+            <span class="lp-belt-material-label">Graduação em foco</span>
+            <div class="lp-belt-graphic-frame">
+              <div class="lp-belt-strap belt-branca" id="lp-belt-graphic" role="img"
+                aria-label="Faixa branca de Kyokushin">
+                <span class="lp-belt-embroidery" aria-hidden="true">極真</span>
+                <span class="lp-belt-tip" id="lp-belt-tip-wrap" aria-hidden="true"></span>
+                <span class="lp-belt-stripes" id="lp-belt-stripes" aria-hidden="true"></span>
+              </div>
+            </div>
+            <span class="lp-belt-material-caption" id="lp-belt-element">Base: começo e adaptação</span>
+          </div>
 
-    </section>
-
-
-    <!-- ── SEÇÃO DEPOIMENTOS ── -->
-    <section id="testimonials" class="testimonials-section container">
-
-      <div class="section-header-center">
-        <span class="section-eyebrow">EXPERIÊNCIAS DE TREINO</span>
-        <h2 class="section-title">Uma rotina mais organizada</h2>
-        <p class="section-desc">O Oyama Hub foi pensado para acompanhar a prática como ela é: feita de aulas, anotações,
-          correções e pequenos avanços que se acumulam com o tempo.</p>
-      </div>
-
-      <div class="testimonial-grid">
-
-        <blockquote class="testimonial-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">"Eu esquecia o que tinha feito nas aulas anteriores. Com o Oyama Hub, registro o treino
-            e consigo chegar à próxima aula sabendo o que revisar."</p>
-          <div class="testi-author">
-            <div class="testi-avatar">JP</div>
-            <div class="testi-meta">
-              <strong>João Pedro</strong>
-              <span>Faixa Verde · praticante</span>
+          <div class="lp-belt-information" aria-live="polite">
+            <span class="lp-belt-kyu" id="lp-belt-kyu">11º Kyu (Mu-Kyu)</span>
+            <h3 class="lp-belt-title" id="lp-belt-title">Faixa Branca</h3>
+            <p class="lp-belt-description" id="lp-belt-philosophy">É o começo da prática. O aluno aprende a etiqueta do
+              dojo, a postura de respeito (Rei), a base dos deslocamentos e a forma correta de executar os movimentos.
+            </p>
+            <div class="lp-belt-facts">
+              <div class="lp-belt-fact"><span>Katas de referência</span>
+                <p id="lp-belt-katas">Taikyoku Sono Ichi, Taikyoku Sono Ni</p>
+              </div>
+              <div class="lp-belt-fact"><span>Tempo indicado</span>
+                <p id="lp-belt-time">3 a 6 meses de treino constante</p>
+              </div>
+              <div class="lp-belt-fact"><span>Foco de prática</span>
+                <p id="lp-belt-focus">Posturas fundamentais (Zenkutsu Dachi), socos diretos (Seiken Tsuki) e chutes
+                  frontais (Mae Geri).</p>
+              </div>
+              <div class="lp-belt-fact"><span>Condicionamento</span>
+                <p id="lp-belt-conditioning">Mobilidade básica, fortalecimento geral e condicionamento gradual.</p>
+              </div>
             </div>
           </div>
-        </blockquote>
-
-        <blockquote class="testimonial-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">"A parte que mais me ajuda é acompanhar os requisitos da faixa. Fica mais fácil organizar
-            o estudo sem transformar a graduação em uma lista solta de tarefas."</p>
-          <div class="testi-author">
-            <div class="testi-avatar">MC</div>
-            <div class="testi-meta">
-              <strong>Mariana Costa</strong>
-              <span>Faixa Azul · praticante</span>
-            </div>
-          </div>
-        </blockquote>
-
-        <blockquote class="testimonial-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">"Uso as anotações para registrar correções de Kata e os treinos de Kumite. Na semana
-            seguinte, consigo retomar exatamente o ponto que o Sensei pediu."</p>
-          <div class="testi-author">
-            <div class="testi-avatar">TS</div>
-            <div class="testi-meta">
-              <strong>Thomas Silva</strong>
-              <span>Faixa Preta · Senpai</span>
-            </div>
-          </div>
-        </blockquote>
-
+        </div>
       </div>
-
     </section>
 
-
-    <!-- ── SEÇÃO CTA FINAL ── -->
-    <section class="cta-banner-section container">
-      <div class="cta-banner-card">
-        <div class="cta-content">
-          <span class="tag-gold">ORGANIZE SUA PRÁTICA</span>
-          <h2>Leve seu treino a sério, sem complicar</h2>
-          <p>Crie sua conta no Oyama Hub para registrar aulas, consultar os Katas, acompanhar os requisitos da faixa e
-            chegar ao dojo com mais clareza sobre o que estudar.</p>
-          <div class="cta-btn-group">
-            <a href="./php/registro.php" class="btn-primary">Criar minha conta</a>
-            <a href="./php/login.php" class="btn-secondary">Entrar na plataforma</a>
+    <!-- ════════════════════════════════════════
+         SECTION 5 — EQUIPAMENTOS
+    ════════════════════════════════════════ -->
+    <section id="equipamentos" class="lp-section lp-equipment-section" aria-labelledby="equipamentos-title">
+      <div class="lp-container">
+        <div class="lp-equipment-heading">
+          <div>
+            <p class="lp-section-label">Preparação para o dojo</p>
+            <h2 id="equipamentos-title" class="lp-section-heading reveal">O que acompanha<br><em>o treino.</em></h2>
           </div>
+          <p class="lp-equipment-intro reveal reveal-right">Uniforme, faixa e proteções fazem parte da prática. O uso de
+            cada item deve seguir as regras e a orientação do seu dojo.</p>
         </div>
-        <div class="cta-symbol" aria-hidden="true">OSU</div>
+
+        <div class="lp-equipment-grid">
+          <article class="lp-equipment-item reveal">
+            <div class="lp-equipment-image"><img src="./img/kimono.webp" alt="Karategi branco de Kyokushin"
+                loading="lazy"></div>
+            <div class="lp-equipment-copy">
+              <span class="lp-equipment-index">01 / VESTUÁRIO</span>
+              <h3>Karategi</h3>
+              <p>O uniforme de treino. Deve permitir que você se mova com liberdade durante a prática.</p>
+            </div>
+          </article>
+          <article class="lp-equipment-item reveal reveal-delay-1">
+            <div class="lp-equipment-image"><img src="./img/faixa.webp" alt="Faixa branca de karate com ponta bordada"
+                loading="lazy"></div>
+            <div class="lp-equipment-copy">
+              <span class="lp-equipment-index">02 / GRADUAÇÃO</span>
+              <h3>Obi</h3>
+              <p>A faixa mantém o karategi fechado e identifica a graduação conforme o sistema do dojo.</p>
+            </div>
+          </article>
+          <article class="lp-equipment-item reveal reveal-delay-2">
+            <div class="lp-equipment-image"><img src="./img/protetores.webp"
+                alt="Protetores de canela e luvas de treino" loading="lazy"></div>
+            <div class="lp-equipment-copy">
+              <span class="lp-equipment-index">03 / PROTEÇÃO</span>
+              <h3>Protetores</h3>
+              <p>O uso depende da atividade e das regras locais. Confirme com o instrutor quais proteções levar para
+                cada treino.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         SECTION 6 — DOJO KUN
+    ════════════════════════════════════════ -->
+    <section id="dojokun" class="lp-section lp-dojokun-section" aria-labelledby="dojokun-title">
+      <div class="lp-dojokun-bg" aria-hidden="true"></div>
+      <div class="lp-container">
+
+        <div class="lp-dojokun-inner">
+
+          <!-- Left: precept list -->
+          <div>
+            <p class="lp-section-label">Juramento do Dojo</p>
+            <h2 id="dojokun-title" class="lp-section-heading reveal">
+              Dojo Kun —<br><em>os sete preceitos</em>
+            </h2>
+
+            <div class="lp-dk-list" role="list" aria-label="Preceitos do Dojo Kun">
+
+              <button class="lp-dk-item is-active reveal" data-precept="1" role="listitem" aria-pressed="true">
+                <span class="lp-dk-num" aria-hidden="true">HITOTSU</span>
+                <span class="lp-dk-text">Treinaremos o coracao e o corpo com firmeza, construindo estabilidade para
+                  lidar melhor com as dificuldades.</span>
+              </button>
+              <button class="lp-dk-item reveal reveal-delay-1" data-precept="2" role="listitem" aria-pressed="false">
+                <span class="lp-dk-num" aria-hidden="true">HITOTSU</span>
+                <span class="lp-dk-text">Buscaremos compreender o sentido do Kyokushin Karate, para que a pratica
+                  melhore nossa atencao e nossas escolhas.</span>
+              </button>
+              <button class="lp-dk-item reveal reveal-delay-2" data-precept="3" role="listitem" aria-pressed="false">
+                <span class="lp-dk-num" aria-hidden="true">HITOTSU</span>
+                <span class="lp-dk-text">Com disposicao e constancia, cultivaremos a capacidade de contribuir com o
+                  treino e com os companheiros.</span>
+              </button>
+              <button class="lp-dk-item reveal reveal-delay-3" data-precept="4" role="listitem" aria-pressed="false">
+                <span class="lp-dk-num" aria-hidden="true">HITOTSU</span>
+                <span class="lp-dk-text">Respeitaremos as regras de cortesia, ouviremos os mais experientes e evitaremos
+                  o uso irresponsavel da forca.</span>
+              </button>
+              <button class="lp-dk-item reveal reveal-delay-4" data-precept="5" role="listitem" aria-pressed="false">
+                <span class="lp-dk-num" aria-hidden="true">HITOTSU</span>
+                <span class="lp-dk-text">Manteremos nossos principios e praticaremos a humildade, independentemente da
+                  graduacao alcancada.</span>
+              </button>
+              <button class="lp-dk-item reveal reveal-delay-5" data-precept="6" role="listitem" aria-pressed="false">
+                <span class="lp-dk-num" aria-hidden="true">HITOTSU</span>
+                <span class="lp-dk-text">Buscaremos conhecimento e preparo fisico sem perder de vista o que realmente
+                  importa no caminho.</span>
+              </button>
+              <button class="lp-dk-item reveal" data-precept="7" role="listitem" aria-pressed="false">
+                <span class="lp-dk-num" aria-hidden="true">HITOTSU</span>
+                <span class="lp-dk-text">Ao longo da vida, usaremos a disciplina do Kyokushin para agir com mais
+                  presenca, responsabilidade e respeito.</span>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Right: detail scroll -->
+          <div class="lp-dk-detail">
+            <div class="lp-dk-scroll" aria-live="polite" aria-label="Detalhe do preceito selecionado">
+              <div class="lp-dk-scroll-content" id="dk-scroll-content">
+                <span class="lp-dk-scroll-num" id="dk-num">HITOTSU</span>
+                <span class="lp-dk-scroll-title" id="dk-title">Fortalecer o coracao e o corpo</span>
+                <p class="lp-dk-scroll-body" id="dk-body">
+                  O primeiro preceito estabelece o proposito central do treinamento: desenvolver resistencia interior e
+                  exterior em conjunto. No Kyokushin, o treino fisico nao existe separado do treino de carater — cada
+                  repetição, cada queda, cada exaustao e uma oportunidade de cultivar estabilidade emocional.
+                </p>
+                <div class="lp-dk-scroll-application">
+                  <span class="lp-dk-scroll-app-label">Pratica diaria</span>
+                  <p class="lp-dk-scroll-app-text" id="dk-application">
+                    Nos momentos em que o treino fica dificil — quando a fadiga aumenta ou a tecnica falha — procure
+                    manter a postura e continuar com atencao. A constancia nas situacoes adversas e a expressao pratica
+                    deste preceito.
+                  </p>
+                </div>
+              </div>
+              <!-- Nav dots -->
+              <div class="lp-dk-nav" role="group" aria-label="Navegar entre os preceitos">
+                <button class="lp-dk-dot is-active" data-precept="1" aria-label="Preceito 1"
+                  aria-pressed="true"></button>
+                <button class="lp-dk-dot" data-precept="2" aria-label="Preceito 2" aria-pressed="false"></button>
+                <button class="lp-dk-dot" data-precept="3" aria-label="Preceito 3" aria-pressed="false"></button>
+                <button class="lp-dk-dot" data-precept="4" aria-label="Preceito 4" aria-pressed="false"></button>
+                <button class="lp-dk-dot" data-precept="5" aria-label="Preceito 5" aria-pressed="false"></button>
+                <button class="lp-dk-dot" data-precept="6" aria-label="Preceito 6" aria-pressed="false"></button>
+                <button class="lp-dk-dot" data-precept="7" aria-label="Preceito 7" aria-pressed="false"></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         SECTION 5 — CONTATO
+    ════════════════════════════════════════ -->
+    <section id="contato" class="lp-section lp-contact-section" aria-labelledby="contato-title">
+      <div class="lp-container">
+        <div class="lp-contact-inner">
+
+          <!-- Info col -->
+          <div class="lp-contact-info">
+            <p class="lp-section-label">Fale conosco</p>
+            <h2 id="contato-title" class="lp-section-heading reveal">
+              Entre em<br><em>contato</em>
+            </h2>
+            <p class="lp-contact-intro reveal reveal-delay-1">
+              Tem duvidas sobre a plataforma, sugestoes de melhoria ou quer
+              saber mais sobre como o Oyama Hub pode apoiar seu treino?
+              Use o formulario ou escreva diretamente.
+            </p>
+
+            <div class="lp-contact-detail reveal reveal-delay-2">
+              <div class="lp-contact-item">
+                <span class="lp-contact-item-label">Projeto</span>
+                <span class="lp-contact-item-value">Oyama Hub — Kyokushin Karate</span>
+              </div>
+              <div class="lp-contact-item">
+                <span class="lp-contact-item-label">Acesso</span>
+                <span class="lp-contact-item-value">Crie sua conta gratuitamente</span>
+              </div>
+            </div>
+
+            <div class="lp-contact-note reveal reveal-delay-3">
+              Este formulario e uma demonstracao de interface. As mensagens enviadas nao sao processadas nem armazenadas
+              por qualquer servidor. Nenhum dado e transmitido.
+            </div>
+          </div>
+
+          <!-- Form col -->
+          <div>
+            <form class="lp-form" id="lpContactForm" novalidate aria-label="Formulario de contato">
+
+              <div class="lp-form-row">
+                <div class="lp-field">
+                  <label class="lp-field-label" for="lp-field-nome">
+                    Nome <span class="lp-field-required" aria-label="obrigatorio">*</span>
+                  </label>
+                  <input type="text" class="lp-input" id="lp-field-nome" name="nome" placeholder="Seu nome"
+                    autocomplete="given-name" required aria-required="true" aria-describedby="lp-error-nome">
+                  <span class="lp-field-error" id="lp-error-nome" role="alert" aria-live="polite">Por favor, informe seu
+                    nome.</span>
+                </div>
+                <div class="lp-field">
+                  <label class="lp-field-label" for="lp-field-email">
+                    E-mail <span class="lp-field-required" aria-label="obrigatorio">*</span>
+                  </label>
+                  <input type="email" class="lp-input" id="lp-field-email" name="email" placeholder="seu@email.com"
+                    autocomplete="email" required aria-required="true" aria-describedby="lp-error-email">
+                  <span class="lp-field-error" id="lp-error-email" role="alert" aria-live="polite">Informe um e-mail
+                    valido.</span>
+                </div>
+              </div>
+
+              <div class="lp-field">
+                <label class="lp-field-label" for="lp-field-assunto">
+                  Assunto <span class="lp-field-required" aria-label="obrigatorio">*</span>
+                </label>
+                <select class="lp-select" id="lp-field-assunto" name="assunto" required aria-required="true"
+                  aria-describedby="lp-error-assunto">
+                  <option value="" disabled selected>Selecione um assunto</option>
+                  <option value="plataforma">Duvida sobre a plataforma</option>
+                  <option value="kyokushin">Informacao sobre Kyokushin</option>
+                  <option value="feedback">Feedback ou sugestao</option>
+                  <option value="erro">Relato de problema tecnico</option>
+                  <option value="outro">Outro assunto</option>
+                </select>
+                <span class="lp-field-error" id="lp-error-assunto" role="alert" aria-live="polite">Selecione um
+                  assunto.</span>
+              </div>
+
+              <div class="lp-field">
+                <label class="lp-field-label" for="lp-field-mensagem">
+                  Mensagem <span class="lp-field-required" aria-label="obrigatorio">*</span>
+                </label>
+                <textarea class="lp-textarea" id="lp-field-mensagem" name="mensagem"
+                  placeholder="Escreva sua mensagem..." rows="5" required aria-required="true"
+                  aria-describedby="lp-error-mensagem"></textarea>
+                <span class="lp-field-error" id="lp-error-mensagem" role="alert" aria-live="polite">Escreva sua mensagem
+                  (minimo 10 caracteres).</span>
+              </div>
+
+              <div class="lp-form-footer">
+                <span class="lp-form-footnote"><span aria-label="asterisco">*</span> Campos obrigatorios</span>
+                <button type="submit" class="lp-form-submit" id="lpSubmitBtn">
+                  <span class="lp-submit-spinner" aria-hidden="true"></span>
+                  <span class="lp-submit-text">
+                    Enviar mensagem
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="lp-submit-icon">
+                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                      <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+
+            </form>
+
+            <!-- Success state -->
+            <div class="lp-form-success" id="lpFormSuccess" role="status" aria-live="polite" aria-atomic="true">
+              <div class="lp-success-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3 class="lp-success-title">Mensagem registrada</h3>
+              <p class="lp-success-text">
+                Esta e uma demonstracao de interface. Em um ambiente real, sua mensagem seria enviada ao dojo.
+              </p>
+              <p class="lp-success-note">
+                Nenhum dado foi transmitido. Esta interacao e exclusivamente do lado do cliente.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ── FOOTER ── -->
-  <footer>
-    <div class="footer-inner container">
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════ -->
+  <footer class="lp-footer" role="contentinfo">
+    <div class="lp-container">
 
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <img src="./img/kyokushinicon.png" alt="Kyokushin Logo" width="30" height="30">
-          <span>OYAMA <strong>HUB</strong></span>
+      <div class="lp-footer-inner">
+
+        <div class="lp-footer-brand">
+          <a href="#inicio" class="lp-footer-logo" aria-label="Oyama Hub — voltar ao inicio">
+            <img src="./img/kyokushinicon.png" alt="Kanku Logo" class="logo" width="28" height="28">
+            <span class="lp-footer-logo-name">OYAMA <span>HUB</span></span>
+          </a>
+          <p class="lp-footer-desc">Uma plataforma para organizar treinos, estudar o Kyokushin e acompanhar sua evolucao
+            com clareza.</p>
         </div>
-        <p>Uma plataforma simples para organizar treinos, estudar Kyokushin e acompanhar sua evolução.</p>
+
+        <nav class="lp-footer-nav" aria-label="Navegacao das secoes">
+          <span class="lp-footer-nav-title">Secoes</span>
+          <a href="#inicio">Inicio</a>
+          <a href="#filosofia">Filosofia do Kyokushin</a>
+          <a href="#pilares">Kihon, Kata e Kumite</a>
+          <a href="#graduacao">Graduação</a>
+          <a href="#equipamentos">Equipamentos</a>
+          <a href="#dojokun">Dojo Kun</a>
+          <a href="#contato">Contato</a>
+        </nav>
+
+        <nav class="lp-footer-nav" aria-label="Acesso rapido a plataforma">
+          <span class="lp-footer-nav-title">Plataforma</span>
+          <a href="./php/login.php">Entrar no Dashboard</a>
+          <a href="./php/registro.php">Cadastre-se</a>
+          <a href="https://www.youtube.com/watch?v=viLy-JlkTCw" target="_blank" rel="noopener noreferrer">Ver o
+            Kyokushin em pratica</a>
+        </nav>
+
       </div>
 
-      <div class="footer-nav">
-        <h4>Navegação</h4>
-        <a href="#home">Home</a>
-        <a href="#about">Princípios do Kyokushin</a>
-        <a href="#techniques">Técnicas</a>
-        <a href="#faixas">Sistema de Faixas</a>
-        <a href="#dojokun">Dojo Kun</a>
+      <div class="lp-footer-bottom">
+        <p class="lp-footer-copy">&#169; 2026 Joao Pedro de Paiva Campos</p>
+        <div class="lp-footer-bottom-links">
+          <a href="#">Privacidade</a>
+          <a href="#">Termos de Uso</a>
+          <a href="#inicio">Voltar ao topo</a>
+        </div>
       </div>
 
-      <div class="footer-nav">
-        <h4>Acesso Rápido</h4>
-        <a href="./php/login.php">Entrar no Dashboard</a>
-        <a href="./php/registro.php">Cadastre-se</a>
-        <a href="https://www.youtube.com/watch?v=viLy-JlkTCw" target="_blank" rel="noopener noreferrer">Conhecer o estilo</a>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom container">
-      <p>© 2026 João Pedro de Paiva Campos</p>
-      <div class="footer-bottom-links">
-        <a href="#">Privacidade</a>
-        <span>·</span>
-        <a href="#">Termos de Uso</a>
-        <span>·</span>
-        <a href="#home">Voltar ao topo ↑</a>
-      </div>
     </div>
   </footer>
 
   <!-- Scripts -->
   <script src="./js/acessibilidade.js" defer></script>
   <script src="./js/theme.js" defer></script>
-  <script src="./js/landing.js"></script>
+  <script src="./js/landing-redesign.js" defer></script>
 
-  <!-- VLibras: Tradutor de LIBRAS oficial do Governo Federal -->
+  <!-- VLibras -->
   <div vw class="enabled">
     <div vw-access-button class="active"></div>
     <div vw-plugin-wrapper>
@@ -728,6 +746,7 @@
   </div>
   <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
   <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+
 </body>
 
 </html>

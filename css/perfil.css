@@ -891,13 +891,13 @@ body.light-mode .profile-edit-submit {
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
+  background: var(--color-accent-dim);
+  border: 1px solid var(--color-accent-rim);
+  border-radius: var(--radius-sm);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #a1a1aa;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
   text-transform: uppercase;
 }
 
@@ -905,7 +905,7 @@ body.light-mode .profile-edit-submit {
 .progresso-gamified-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-4);
+  gap: 12px;
   padding: var(--space-5);
 }
 
@@ -915,13 +915,19 @@ body.light-mode .profile-edit-submit {
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-3);
+  min-width: 0;
   padding: 18px 20px;
-  background: linear-gradient(145deg, #161619 0%, #0d0d0f 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 14px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text);
+  text-decoration: none;
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--duration-base) var(--ease-default),
+    background var(--duration-base) var(--ease-default),
+    border-color var(--duration-base) var(--ease-default),
+    box-shadow var(--duration-base) var(--ease-default);
 }
 
 .kpi-gamified-card::before {
@@ -936,14 +942,21 @@ body.light-mode .profile-edit-submit {
 }
 
 .kpi-gamified-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+  background: var(--color-surface-2);
+  border-color: var(--color-border-2);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-gamified-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 /* Card Glows por variante */
 .kpi-gamified-card.kpi-red:hover {
-  border-color: rgba(229, 9, 20, 0.4);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(229, 9, 20, 0.15);
+  border-color: rgba(229, 9, 20, 0.45);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(229, 9, 20, 0.08);
 }
 
 .kpi-gamified-card.kpi-red::before {
@@ -951,8 +964,8 @@ body.light-mode .profile-edit-submit {
 }
 
 .kpi-gamified-card.kpi-gold:hover {
-  border-color: rgba(217, 119, 6, 0.4);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(217, 119, 6, 0.15);
+  border-color: rgba(217, 119, 6, 0.45);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(217, 119, 6, 0.08);
 }
 
 .kpi-gamified-card.kpi-gold::before {
@@ -960,8 +973,8 @@ body.light-mode .profile-edit-submit {
 }
 
 .kpi-gamified-card.kpi-green:hover {
-  border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(16, 185, 129, 0.08);
 }
 
 .kpi-gamified-card.kpi-green::before {
@@ -969,8 +982,8 @@ body.light-mode .profile-edit-submit {
 }
 
 .kpi-gamified-card.kpi-blue:hover {
-  border-color: rgba(59, 130, 246, 0.4);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(59, 130, 246, 0.08);
 }
 
 .kpi-gamified-card.kpi-blue::before {
@@ -987,14 +1000,14 @@ body.light-mode .profile-edit-submit {
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #a1a1aa;
+  letter-spacing: 0.12em;
+  color: var(--color-text-2);
 }
 
 .kpi-icon-box {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1038,18 +1051,18 @@ body.light-mode .profile-edit-submit {
 }
 
 .kpi-number {
-  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-family: var(--font-display);
   font-size: 2.25rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
-  color: #ffffff;
-  letter-spacing: -0.03em;
+  color: var(--color-text);
+  letter-spacing: 0;
 }
 
 .kpi-unit {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #71717a;
+  color: var(--color-text-2);
 }
 
 .kpi-footer-progress {
@@ -1061,22 +1074,45 @@ body.light-mode .profile-edit-submit {
 .kpi-sub-text {
   font-size: 11px;
   font-weight: 500;
-  color: #71717a;
-  letter-spacing: 0.02em;
+  color: var(--color-text-2);
+  letter-spacing: 0;
 }
 
 .kpi-mini-bar {
   width: 100%;
   height: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
+  background: var(--color-surface-3);
+  border-radius: 2px;
   overflow: hidden;
 }
 
 .kpi-mini-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: 2px;
   transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kpi-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 9px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-accent);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kpi-card-action span {
+  transition: transform var(--duration-fast) var(--ease-default);
+}
+
+.kpi-gamified-card:hover .kpi-card-action span,
+.kpi-gamified-card:focus-visible .kpi-card-action span {
+  transform: translateX(3px);
 }
 
 .kpi-mini-fill.fill-red {
@@ -1662,59 +1698,76 @@ body.light-mode .stepper-node.locked:hover .stepper-lock-badge {
 
 /* ── ADAPTAÇÃO COMPLETA DE TEMA CLARO (LIGHT MODE) ── */
 html.light .badge-gamified {
-  background: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  color: #52525b;
+  background: var(--color-accent-dim);
+  border-color: var(--color-accent-rim);
+  color: var(--color-accent);
 }
 
 html.light .kpi-gamified-card {
-  background: linear-gradient(145deg, #ffffff 0%, #f4f4f6 100%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
 }
 
 html.light .kpi-gamified-card:hover {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  background: var(--color-surface-2);
+  box-shadow: var(--shadow-md);
 }
 
 html.light .kpi-gamified-card.kpi-red:hover {
-  border-color: rgba(229, 9, 20, 0.4);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 16px rgba(229, 9, 20, 0.12);
+  border-color: rgba(229, 9, 20, 0.45);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(229, 9, 20, 0.08);
 }
 
 html.light .kpi-gamified-card.kpi-gold:hover {
-  border-color: rgba(217, 119, 6, 0.4);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 16px rgba(217, 119, 6, 0.12);
+  border-color: rgba(217, 119, 6, 0.45);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(217, 119, 6, 0.08);
 }
 
 html.light .kpi-gamified-card.kpi-green:hover {
-  border-color: rgba(16, 185, 129, 0.4);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 16px rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(16, 185, 129, 0.08);
 }
 
 html.light .kpi-gamified-card.kpi-blue:hover {
-  border-color: rgba(59, 130, 246, 0.4);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 0 16px rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: var(--shadow-md), 0 0 0 1px rgba(59, 130, 246, 0.08);
 }
 
 html.light .kpi-label {
-  color: #71717a;
+  color: var(--color-text-2);
 }
 
 html.light .kpi-number {
-  color: #18181b;
+  color: var(--color-text);
 }
 
 html.light .kpi-unit {
-  color: #71717a;
+  color: var(--color-text-2);
 }
 
 html.light .kpi-sub-text {
-  color: #71717a;
+  color: var(--color-text-2);
 }
 
 html.light .kpi-mini-bar {
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--color-surface-3);
+}
+
+@media (hover: none) {
+  .kpi-card-action {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .kpi-gamified-card,
+  .kpi-icon-box,
+  .kpi-mini-fill,
+  .kpi-card-action span {
+    transition: none;
+  }
 }
 
 html.light .journey-progress-header {

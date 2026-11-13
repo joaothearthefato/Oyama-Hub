@@ -1,8 +1,5 @@
 # Arquivos legados
 
-Estes arquivos não possuem referências ativas no código atual e foram preservados para consulta histórica. Não inclua novos imports ou requires a partir desta pasta.
+Esta pasta guarda somente o schema histórico do banco, preservado para consulta e recuperação de contexto. Ele não é usado pela aplicação atual; use `database/schema.sql` para novas instalações e `database/migrations/` para bancos existentes.
 
-- `php/navbar.php`: navbar alternativa antiga; a aplicação usa `includes/navbar.php`.
-- `css/perfil_aluno.css`: estilo de perfil sem referência ativa.
-- `css/registro.css`: estilo antigo de registro com referência a imagem inexistente.
-- `sql/schema.v2.5.sql`: schema histórico; a fonte atual é `database/schema.sql`.
+- `legacy/sql/schema.v2.5.sql`: schema histórico; a fonte atual é `database/schema.sql`.

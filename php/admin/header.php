@@ -23,6 +23,7 @@ $csrf_token = csrf_token();
     
     <!-- Admin Styling -->
     <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/internal-redesign.css">
     
     <script>
         (function() {

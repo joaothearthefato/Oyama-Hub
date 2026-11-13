@@ -44,7 +44,7 @@ if (file_exists($sqlFile)) {
     }
     echo "✔ SQL Schema processado: $success comandos executados, $errors avisos/ignorados.\n";
 } else {
-    echo "⚠ Arquivo sql/sql.sql não encontrado.\n";
+    echo "⚠ Schema operacional não encontrado em database/schema.sql.\n";
 }
 
 // Helper to safely add column if missing

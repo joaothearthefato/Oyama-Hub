@@ -336,7 +336,7 @@ mysqli_close($conn);
                         $meta_treinos = 12;
                         $pct_treinos = min(100, round(($total_treinos / $meta_treinos) * 100));
                     ?>
-                    <div class="kpi-gamified-card kpi-red">
+                    <a href="treinos.php" class="kpi-gamified-card kpi-red">
                         <div class="kpi-top">
                             <span class="kpi-label">TREINOS REALIZADOS</span>
                             <div class="kpi-icon-box icon-red">
@@ -354,11 +354,12 @@ mysqli_close($conn);
                                 <span>Meta mensal</span>
                                 <strong><?= $pct_treinos ?>%</strong>
                             </div>
-                            <div class="kpi-mini-bar">
+                            <div class="kpi-mini-bar" role="progressbar" aria-label="Meta mensal de treinos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $pct_treinos ?>">
                                 <div class="kpi-mini-fill fill-red" style="width: <?= $pct_treinos ?>%;"></div>
                             </div>
                         </div>
-                    </div>
+                        <span class="kpi-card-action">Ver treinos <span aria-hidden="true">&#8594;</span></span>
+                    </a>
 
                     <!-- Card 2: Horas -->
                     <?php 
@@ -366,7 +367,7 @@ mysqli_close($conn);
                         $horas_calc = round($total_minutos / 60, 1);
                         $pct_horas = min(100, round(($horas_calc / $meta_horas) * 100));
                     ?>
-                    <div class="kpi-gamified-card kpi-gold">
+                    <a href="treinos.php" class="kpi-gamified-card kpi-gold">
                         <div class="kpi-top">
                             <span class="kpi-label">HORAS TREINADAS</span>
                             <div class="kpi-icon-box icon-gold">
@@ -384,18 +385,19 @@ mysqli_close($conn);
                                 <span>Tempo em tatame</span>
                                 <strong><?= $total_minutos ?> min</strong>
                             </div>
-                            <div class="kpi-mini-bar">
+                            <div class="kpi-mini-bar" role="progressbar" aria-label="Tempo mensal em tatame" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $pct_horas ?>">
                                 <div class="kpi-mini-fill fill-gold" style="width: <?= $pct_horas ?>%;"></div>
                             </div>
                         </div>
-                    </div>
+                        <span class="kpi-card-action">Ver treinos <span aria-hidden="true">&#8594;</span></span>
+                    </a>
 
                     <!-- Card 3: Katas -->
                     <?php 
                         $total_katas_oficiais = 15;
                         $pct_katas = min(100, round(($katas_concluidos / $total_katas_oficiais) * 100));
                     ?>
-                    <div class="kpi-gamified-card kpi-green">
+                    <a href="katas.php" class="kpi-gamified-card kpi-green">
                         <div class="kpi-top">
                             <span class="kpi-label">KATAS CONCLUÍDOS</span>
                             <div class="kpi-icon-box icon-green">
@@ -413,18 +415,19 @@ mysqli_close($conn);
                                 <span>Domínio técnico</span>
                                 <strong><?= $pct_katas ?>%</strong>
                             </div>
-                            <div class="kpi-mini-bar">
+                            <div class="kpi-mini-bar" role="progressbar" aria-label="Progresso de katas concluídos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $pct_katas ?>">
                                 <div class="kpi-mini-fill fill-green" style="width: <?= $pct_katas ?>%;"></div>
                             </div>
                         </div>
-                    </div>
+                        <span class="kpi-card-action">Estudar katas <span aria-hidden="true">&#8594;</span></span>
+                    </a>
 
                     <!-- Card 4: Kihons -->
                     <?php 
                         $total_kihons_oficiais = 30;
                         $pct_kihons = min(100, round(($kihons_concluidos / $total_kihons_oficiais) * 100));
                     ?>
-                    <div class="kpi-gamified-card kpi-blue">
+                    <a href="kihons.php" class="kpi-gamified-card kpi-blue">
                         <div class="kpi-top">
                             <span class="kpi-label">KIHONS DOMINADOS</span>
                             <div class="kpi-icon-box icon-blue">
@@ -442,11 +445,12 @@ mysqli_close($conn);
                                 <span>Golpes e bases</span>
                                 <strong><?= $pct_kihons ?>%</strong>
                             </div>
-                            <div class="kpi-mini-bar">
+                            <div class="kpi-mini-bar" role="progressbar" aria-label="Progresso de kihons dominados" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?= $pct_kihons ?>">
                                 <div class="kpi-mini-fill fill-blue" style="width: <?= $pct_kihons ?>%;"></div>
                             </div>
                         </div>
-                    </div>
+                        <span class="kpi-card-action">Revisar kihons <span aria-hidden="true">&#8594;</span></span>
+                    </a>
                 </div>
             </section>
 

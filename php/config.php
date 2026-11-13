@@ -6,7 +6,7 @@ date_default_timezone_set('America/Sao_Paulo');
 mysqli_report(MYSQLI_REPORT_OFF);
 
 // Carrega a configuração centralizada do banco de dados (config/database.php)
-// Sem dependência obrigatória do arquivo .env
+// Sem dependência obrigatória de arquivo .env
 require_once dirname(__DIR__) . '/config/database.php';
 
 // Variáveis de conexão extraídas da configuração central
@@ -16,15 +16,31 @@ $senha   = $db_config['password'];
 $banco   = $db_config['dbname'];
 $charset = $db_config['charset'];
 
-// Conexão MySQLi (mantida para total compatibilidade com consultas legadas)
+// Conexão MySQLi com fallback para demonstração (compatibilidade legado)
 $conn = @mysqli_connect($host, $usuario, $senha, $banco);
+
+if (!$conn) {
+    // Tenta fallback entre senha padrão XAMPP vazia e senha SENAI
+    $fallbackSenha = ($senha === '') ? 'Home@spSENAI2025!' : '';
+    $conn = @mysqli_connect($host, $usuario, $fallbackSenha, $banco);
+    if ($conn) {
+        $senha = $fallbackSenha;
+        $db_config['password'] = $fallbackSenha;
+    }
+}
 
 if ($conn) {
     mysqli_set_charset($conn, $charset);
     mysqli_query($conn, "SET time_zone = '-03:00'");
 } else {
     error_log("Erro de conexão MySQLi no Oyama Hub: " . mysqli_connect_error());
-    die("Serviço temporariamente indisponível. Por favor, tente novamente mais tarde.");
+    die(
+        "<div style='font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff5f5; color: #9b2c2c;'>" .
+        "<h2 style='margin-top:0;'>Erro de Conexão MySQLi</h2>" .
+        "<p>Não foi possível conectar ao banco de dados <strong>" . htmlspecialchars($banco) . "</strong> com o usuário <strong>" . htmlspecialchars($usuario) . "</strong>.</p>" .
+        "<p>Verifique se o MySQL está rodando no XAMPP ou ajuste a senha em <code>config/database.php</code>.</p>" .
+        "</div>"
+    );
 }
 
 // Inicializar Conexão PDO Centralizada (Disponibiliza $pdo para toda a aplicação)

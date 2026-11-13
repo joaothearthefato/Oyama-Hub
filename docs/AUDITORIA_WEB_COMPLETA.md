@@ -106,7 +106,6 @@ Não foi fornecido domínio público, hostname de produção ou URL externa. Por
 - `php/auth_check.php`: helpers de autenticação/autorização.
 - `php/csrf.php`: geração e validação de tokens CSRF.
 - `php/setup_db.php`: instalação/migração via PHP.
-- `php/navbar.php`: navbar legada/alternativa.
 
 ### Área do praticante
 
@@ -156,13 +155,15 @@ Não foi fornecido domínio público, hostname de produção ou URL externa. Por
 
 - `js/acessibilidade.js`: painel de acessibilidade, TTS e preferências.
 - `js/app-modal.js`: modal/toast universal.
-- `js/landing.js`: tabs, explorer de faixas, filtros e interações da landing.
+- `js/landing-redesign.js`: interações ativas da landing, incluindo pilares, Dojo Kun, graduação e formulário.
 - `js/theme.js`: tema.
 
 CSS por contexto:
 
 - `css/tokens.css`: design tokens, reset, temas e base.
-- `css/style.css`: landing.
+- `css/landing-redesign.css`: identidade e layouts da landing.
+- `css/internal-redesign.css`: linguagem visual compartilhada das páginas internas.
+- `css/style.css`: página de acessibilidade legada.
 - `css/navbar.css`: navbar.
 - `css/dashboard.css`: aliases/base do dashboard.
 - `css/dash_home.css`: dashboard.
@@ -172,9 +173,7 @@ CSS por contexto:
 - `css/progresso.css`: progresso.
 - `css/anotacoes.css`: anotações.
 - `css/perfil.css`: perfil.
-- `css/perfil_aluno.css`: estilo alternativo/legado de perfil.
 - `css/registerlogin.css`: login/registro.
-- `css/registro.css`: estilo adicional/legado de registro.
 - `css/admin.css`: painel administrativo.
 - `css/acessibilidade.css`: painel de acessibilidade.
 - `css/app-modal.css`: modal/toast universal.
@@ -182,14 +181,14 @@ CSS por contexto:
 ### Banco e servidor
 
 - `database/schema.sql`: schema consolidado e seed.
-- `sql/sql.sql`: segunda definição/arquivo SQL identificado no inventário.
+- `legacy/sql/schema.v2.5.sql`: schema histórico; não é usado pela aplicação atual.
 - `.htaccess`: rewrite, bloqueio de arquivos, CSP, compressão e cache.
 - `.vscode/launch.json`: configuração de execução/debug.
 
 ### Assets
 
 - `img/kyokushinicon.png`: ícone/logo.
-- `img/photo1.webp`: imagem hero.
+- `img/hero_editorial.jpg`: imagem hero atual.
 - `img/oyama.webp`: imagem de Masutatsu Oyama.
 - `img/kimono.webp`: equipamento.
 - `img/faixa.webp`: faixa.
@@ -664,10 +663,10 @@ Há uma seção de depoimentos estáticos com nomes e textos. Não foi encontrad
 ### Inconsistências
 
 1. Landing, área do aluno e admin possuem shells distintos.
-2. Há navbar em `includes/navbar.php` e outra em `php/navbar.php`.
+2. A navbar alternativa histórica foi removida; a área do aluno usa `includes/navbar.php`.
 3. Há múltiplas convenções de tema: `html.light`, `html.light-mode` e `body.light-mode`.
 4. Há `AppModal`, toast legado e modais específicos.
-5. Existem CSS legados `registro.css` e `perfil_aluno.css` além dos arquivos atuais.
+5. Os estilos alternativos antigos de perfil e registro foram removidos após confirmação de que não tinham referências ativas.
 6. Algumas páginas carregam famílias tipográficas diferentes.
 7. Há estilos inline e eventos `onclick` misturados com JavaScript externo.
 
@@ -1179,11 +1178,10 @@ Antes de produzir conteúdo, validar intenção e volume em Keyword Planner, Sea
 | `dashboard/atualizar_treino.php` | Integridade | Média | Exclusão/reinserção de exercícios pode deixar estado parcial em falha. |
 | `dashboard/treinos.php` | Modelo de dados | Média | Fluxo salva descrição textual em vez de preencher `exercicio_id`. |
 | `database/schema.sql` | Consistência | Média | Modelo possui campos mais ricos que o fluxo principal usa. |
-| `sql/sql.sql` | Consistência | Média | Há segunda definição SQL, elevando risco de divergência. |
+| `legacy/sql/schema.v2.5.sql` | Histórico | Informativo | Schema antigo mantido apenas para consulta; o schema operacional está em `database/schema.sql`. |
 | `php/dashboard.php` | Performance | Média | Várias consultas separadas e consultas por mês para gráfico. |
 | `dashboard/progresso.php` | Performance | Média | Múltiplas consultas independentes para indicadores. |
 | Admin APIs | Performance | Média | Paginação não é uniforme; algumas listagens podem retornar tudo. |
-| `includes/navbar.php`/`php/navbar.php` | Arquitetura | Média | Duas navbars podem divergir em links, tema e acessibilidade. |
 | Modais/toasts | Arquitetura | Média | `AppModal`, toast legado e modais inline coexistem. |
 | CSS diversos | Acessibilidade | Média | Regras `outline: none` podem remover foco útil. |
 | Modais | Acessibilidade | Média | Focus trap, retorno de foco e semântica não são uniformes. |

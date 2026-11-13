@@ -56,6 +56,7 @@ $tokenValido = $sucesso || buscar_reset($conn, $token);
   <title>Redefinir senha | Oyama Hub</title>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/registerlogin.css">
+  <link rel="stylesheet" href="../css/internal-redesign.css">
 </head>
 <body>
 <main class="auth-page">

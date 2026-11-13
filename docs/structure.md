@@ -1,6 +1,41 @@
 # Mapa de estrutura
 
-## Antes
+## Organização atual
+
+Os arquivos são agrupados na raiz do repositório por tipo e responsabilidade. As pastas de runtime mantêm seus caminhos porque URLs, includes e assets dependem deles.
+
+```text
+.
+├── index.html                 # entrada pública
+├── config/                    # configuração da conexão
+├── css/                       # tokens e estilos por área/página
+├── dashboard/                 # páginas e ações da área do aluno
+├── database/                  # schema atual e migrations
+├── docs/                      # arquitetura, operação, auditoria e referências
+├── img/                       # imagens usadas pelo site
+├── includes/                  # componentes PHP compartilhados
+├── js/                        # scripts ativos do frontend
+├── legacy/                    # schema SQL histórico, fora do runtime
+├── php/                       # autenticação, infraestrutura e administração
+│   └── admin/api/             # endpoints da área administrativa
+├── tests/                     # verificações locais
+└── uploads/                   # arquivos enviados por usuários
+```
+
+Arquivos de entrada, configuração do servidor e documentação geral permanecem na raiz (`README.md`, `.htaccess`, `robots.txt` e `sitemap.xml`).
+
+### Convenções
+
+- Mantenha CSS, JavaScript e imagens em suas pastas próprias; não copie assets para páginas PHP.
+- Agrupe páginas e handlers por área: `dashboard/` para o aluno e `php/admin/` para administração.
+- Use `database/schema.sql` como schema canônico e `database/migrations/` para alterações incrementais.
+- Guarde material histórico em `legacy/`; não adicione referências ativas a essa pasta.
+- Antes de remover ou mover um arquivo, procure referências em HTML, PHP, CSS, JavaScript, configuração do Apache e documentação.
+- Preserve caminhos públicos existentes. Reorganizar arquivos de runtime exige atualizar includes/URLs e testar no Apache local.
+
+## Histórico da reorganização
+
+### Estrutura anterior
 
 ```text
 index.html
@@ -19,7 +54,7 @@ tests/               smoke test
 documentação na raiz
 ```
 
-## Depois
+### Estrutura resultante
 
 ```text
 .
@@ -34,19 +69,17 @@ documentação na raiz
 ├── docs/                      # auditorias, arquitetura, deploy e referências
 ├── legacy/                    # arquivos sem referências ativas
 ├── README.md
-├── .env.example
+├── config/
 └── .gitignore
 ```
 
-## Arquivos movidos
+## Arquivos movidos e removidos
 
 ```text
 AUDITORIA_WEB_COMPLETA.md -> docs/AUDITORIA_WEB_COMPLETA.md
 RequisitosSites.docx      -> docs/reference/RequisitosSites.docx
-php/navbar.php             -> legacy/php/navbar.php
-css/perfil_aluno.css      -> legacy/css/perfil_aluno.css
-css/registro.css           -> legacy/css/registro.css
-sql/schema.sql             -> legacy/sql/schema.v2.5.sql
+php/navbar.php, css/perfil_aluno.css e css/registro.css -> removidos após confirmar ausência de referências ativas
+sql/schema.sql             -> legacy/sql/schema.v2.5.sql (mantido como referência histórica)
 ```
 
 ## Decisões de compatibilidade

@@ -30,13 +30,17 @@ if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
         if (mysqli_stmt_execute($insert)) {
             $appUrl = rtrim((string) (getenv('APP_URL') ?: 'http://localhost/Kyokushin-Karate'), '/');
             $link = $appUrl . '/php/redefinir_senha.php?token=' . rawurlencode($token);
-            $from = getenv('MAIL_FROM');
-            if ($from) {
-                $subject = 'Recuperação de senha - Oyama Hub';
-                $message = "Olá, {$usuario['nome']}.\n\nUse este link para redefinir sua senha (válido por 1 hora):\n$link\n\nSe você não solicitou isso, ignore esta mensagem.";
-                $headers = 'From: ' . $from . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-                mail($email, $subject, $message, $headers);
+            $from = getenv('MAIL_FROM') ?: 'no-reply@localhost';
+            $subject = 'Recuperação de senha - Oyama Hub';
+            $message = "Olá, {$usuario['nome']}.\n\nUse este link para redefinir sua senha (válido por 1 hora):\n$link\n\nSe você não solicitou isso, ignore esta mensagem.";
+            $headers = 'From: ' . $from . "\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+            @mail($email, $subject, $message, $headers);
+
+            // Modo demonstração: disponibiliza o link na sessão para teste direto sem necessidade de servidor SMTP
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
             }
+            $_SESSION['demo_reset_link'] = $link;
         }
     }
 }
