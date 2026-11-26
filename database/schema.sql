@@ -211,8 +211,8 @@ CREATE TABLE IF NOT EXISTS password_resets (
 
 -- Faixas
 INSERT IGNORE INTO faixas (nome, ordem) VALUES
-('Branca (Iniciante)',              1),
-('Laranja (10º Kyu)',               2),
+('Branca (10º Kyu)',              1),
+('Laranja (9º Kyu)',               2),
 ('Azul (8º Kyu)',                   3),
 ('Amarela (6º Kyu)',                4),
 ('Verde (4º Kyu)',                  5),
@@ -225,8 +225,7 @@ INSERT IGNORE INTO kihon_categorias (slug, nome, kanji, cor, numero) VALUES
 ('tsuki', 'Socos',           '突き · Tsuki', '#c0392b', 1),
 ('geri',  'Chutes',          '蹴り · Geri',  '#d4af37', 2),
 ('uke',   'Bloqueios',       '受け · Uke',   '#2980b9', 3),
-('dachi', 'Posições',        '立ち · Dachi', '#27ae60', 4),
-('uchi',  'Golpes Especiais','打ち · Uchi',  '#8e44ad', 5);
+('dachi', 'Posições',        '立ち · Dachi', '#27ae60', 4);
 
 -- Kihons
 INSERT INTO kihons
@@ -287,13 +286,6 @@ VALUES
 (4, 'Posição traseira', 'Kokutsu Dachi', 'こうくつだち',
  'Base com maior distribuição de peso sobre a perna traseira.',
  'https://www.youtube.com/watch?v=7wtD_8d9JgM', 'iniciante', 14);
-
--- Katas
-INSERT IGNORE INTO katas (nome, descricao, video_url, nivel, ordem) VALUES
-('Taikyoku Sono Ichi', 'Primeiro kata do Kyokushin.', 'https://www.youtube.com/watch?v=NCS6QB3ODnM', 'iniciante', 1),
-('Taikyoku Sono Ni', 'Idêntico ao Sono Ichi, porém no nível Jodan.', 'https://www.youtube.com/watch?v=W-y0Myy8i9Q', 'iniciante', 2),
-('Pinan Sono Ichi', 'Primeiro kata da série Pinan.', 'https://www.youtube.com/watch?v=WejnMH3Q21w', 'iniciante', 4),
-('Sanchin no Kata', 'Kata isométrico com respiração Ibuki.', 'https://www.youtube.com/watch?v=pYDEjLVmAmI', 'intermediario', 13);
 
 -- Exercícios Kyokushin
 INSERT INTO exercicios_kyokushin
@@ -509,5 +501,3 @@ VALUES (
     1, 
     'default_avatar.png'
 );
-
-select * from usuarios;

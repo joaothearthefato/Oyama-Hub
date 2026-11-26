@@ -57,6 +57,7 @@ $sql = "
         k.nivel
     FROM kihon_categorias c
     LEFT JOIN kihons k ON k.categoria_id = c.id
+    WHERE c.slug <> 'uchi'
     ORDER BY c.numero, k.ordem
 ";
 

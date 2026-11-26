@@ -26,6 +26,11 @@
   outline: none;
 }
 
+/* Preserve scrolling inside the panel while it is open. */
+#a11y-panel.open .a11y-panel-body {
+  overscroll-behavior: contain;
+}
+
 #a11y-toggle-btn:hover {
   background: #e01a12;
   transform: translateY(-3px) scale(1.05);
@@ -143,6 +148,10 @@
   visibility: visible;
   transform: translateY(0) scale(1);
   pointer-events: auto;
+}
+
+body.a11y-panel-open {
+  overflow: hidden;
 }
 
 /* Header */
@@ -389,31 +398,45 @@
 
 /* ── 4.1 Tamanho da Fonte ── */
 html.a11y-text-sm {
-  font-size: 14px !important;
-  --text-xs: 10px;
-  --text-sm: 12px;
-  --text-base: 14px;
-  --text-lg: 16px;
+  font-size: 90% !important;
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-display: clamp(2.5rem, 6vw, 4rem);
 }
 
 html.a11y-text-large {
-  font-size: 18px !important;
-  --text-xs: 13px;
-  --text-sm: 15px;
-  --text-base: 18px;
-  --text-lg: 20px;
-  --text-xl: 24px;
-  --text-2xl: 28px;
+  font-size: 115% !important;
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-display: clamp(2.5rem, 6vw, 4rem);
 }
 
 html.a11y-text-xl {
-  font-size: 20px !important;
-  --text-xs: 15px;
-  --text-sm: 17px;
-  --text-base: 20px;
-  --text-lg: 23px;
-  --text-xl: 27px;
-  --text-2xl: 32px;
+  font-size: 130% !important;
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-display: clamp(2.5rem, 6vw, 4rem);
 }
 
 /* ── 4.2 Espaçamento entre Linhas ── */
@@ -447,12 +470,15 @@ html.a11y-letter-spacing button {
 }
 
 /* ── 4.4 Modo de Leitura Focado ── */
-html.a11y-reading-mode body,
-html.a11y-reading-mode p,
-html.a11y-reading-mode article,
-html.a11y-reading-mode .admin-content,
-html.a11y-reading-mode .dashboard-container {
+html.a11y-reading-mode body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+}
+
+html.a11y-reading-mode p,
+html.a11y-reading-mode li,
+html.a11y-reading-mode blockquote,
+html.a11y-reading-mode figcaption,
+html.a11y-reading-mode .card-desc {
   text-align: left !important;
   max-width: 82ch !important;
 }
@@ -475,9 +501,40 @@ html.a11y-high-contrast {
   --color-text: #ffffff !important;
   --color-text-2: #eeeeee !important;
   --color-accent: #ff3344 !important;
+
+  --lp-ink: #000000 !important;
+  --lp-ink-deep: #000000 !important;
+  --lp-charcoal: #000000 !important;
+  --lp-carbon: #000000 !important;
+  --lp-ash: #000000 !important;
+  --lp-paper: #000000 !important;
+  --lp-parchment: #000000 !important;
+  --lp-washi: #ffffff !important;
+  --lp-aged: #ffffff !important;
+  --lp-text: #ffffff !important;
+  --lp-text-2: #ffffff !important;
+  --lp-text-3: #ffffff !important;
+  --lp-text-inv: #000000 !important;
+  --lp-seal: #ffea00 !important;
+  --lp-seal-2: #ffea00 !important;
+  --lp-seal-dim: rgba(255, 234, 0, 0.2) !important;
+  --lp-seal-rim: rgba(255, 234, 0, 0.65) !important;
+  --lp-gold: #ffea00 !important;
+  --lp-gold-dim: rgba(255, 234, 0, 0.2) !important;
+  --lp-border: rgba(255, 255, 255, 0.75) !important;
+  --lp-border-2: #ffffff !important;
+  --lp-border-ink: #ffffff !important;
+  --lp-surface: #000000 !important;
+  --lp-surface-2: #000000 !important;
 }
 
 html.a11y-high-contrast body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+html.a11y-high-contrast body.landing-page .lp-section,
+html.a11y-high-contrast body.landing-page .lp-hero {
   background-color: #000000 !important;
   color: #ffffff !important;
 }
@@ -506,6 +563,9 @@ html.a11y-grayscale {
   filter: grayscale(100%) !important;
 }
 
+html.a11y-soft-contrast.a11y-grayscale {
+  filter: grayscale(100%) contrast(86%) brightness(92%) !important;
+}
 /* ── 4.8 Destacar Links ── */
 html.a11y-highlight-links a,
 html.a11y-highlight-links [role="link"] {

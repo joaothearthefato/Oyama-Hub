@@ -28,76 +28,76 @@
   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
   const PILLAR_DATA = {
     kihon: {
-      cell1: { label: 'O que você aprende', text: 'Posturas fundamentais (Dachi), deslocamentos, respiração (Ibuki), bloqueios e as primeiras combinações de técnicas de mãos e pés.' },
-      cell2: { label: 'Como praticar', text: 'Repetição controlada, atenção à execução e correção contínua. O Kihon não tem adversário — o objetivo é a qualidade do movimento em si.' },
-      cell3: { label: 'No Oyama Hub', text: 'Consulte os fundamentos por categoria, revise os pontos de execução e registre o que o Sensei corrigiu no último treino.' }
+      cell1: { label: 'O que você aprende', text: 'Posturas (Dachi), deslocamentos, respiração (Ibuki), bloqueios e combinações de técnicas de mãos e pés.' },
+      cell2: { label: 'Como praticar', text: 'Execute os movimentos com controle e atenção à postura. A correção do instrutor ajuda a aprimorar a técnica.' },
+      cell3: { label: 'No Oyama Hub', text: 'Consulte os fundamentos por categoria e registre as correções recebidas durante os treinos.' }
     },
     kata: {
-      cell1: { label: 'O que você aprende', text: 'Sequências completas que integram deslocamento, defesa, ataque e respiração. Cada Kata tem um caminho definido e princípios específicos a desenvolver.' },
-      cell2: { label: 'Como praticar', text: 'Lentamente no início, com atenção ao Kime e ao ritmo. Depois, com velocidade e potência, mantendo a qualidade da execução em todas as passagens.' },
-      cell3: { label: 'No Oyama Hub', text: 'Estude os Katas organizados por nível de faixa, acompanhe os requisitos de cada graduação e anote suas dificuldades por Kata.' }
+      cell1: { label: 'O que você aprende', text: 'Sequências que combinam deslocamento, defesa, ataque e respiração, com ritmo e direções definidos.' },
+      cell2: { label: 'Como praticar', text: 'Comece em ritmo lento, observando o Kime e a postura. Aumente a velocidade sem comprometer a execução.' },
+      cell3: { label: 'No Oyama Hub', text: 'Consulte os Katas por nível de graduação e registre os pontos que deseja revisar.' }
     },
     kumite: {
-      cell1: { label: 'O que você aprende', text: 'Gestão de distância, leitura do adversário, timing de ataque e defesa, condicionamento de impacto e controle emocional sob pressão real.' },
-      cell2: { label: 'Como praticar', text: 'Com respeito e controle. O contato real exige que ambos os praticantes estejam atentos à segurança e à orientação do Sensei em cada momento.' },
-      cell3: { label: 'No Oyama Hub', text: 'Registre suas sessões de Kumite, anote situações para revisar com o Sensei e acompanhe sua evolução técnica ao longo do tempo.' }
+      cell1: { label: 'O que você aprende', text: 'Controle da distância, observação do oponente, tempo de ataque e defesa e controle emocional durante a luta.' },
+      cell2: { label: 'Como praticar', text: 'Pratique com controle e respeito às regras de segurança, seguindo a orientação do instrutor.' },
+      cell3: { label: 'No Oyama Hub', text: 'Registre as sessões de Kumite e anote os pontos que deseja revisar com o instrutor.' }
     }
   };
 
   const BELT_DATA = {
     branca: {
-      title: 'Faixa Branca', kyu: '11º Kyu (Mu-Kyu)', element: 'Base: começo e adaptação',
-      philosophy: 'É o começo da prática. O aluno aprende a etiqueta do dojo, a postura de respeito (Rei), a base dos deslocamentos e a forma correta de executar os movimentos.',
-      katas: 'Taikyoku Sono Ichi, Taikyoku Sono Ni', time: '3 a 6 meses de treino constante',
+      title: 'Faixa Branca', kyu: '11º Kyu (Mu-Kyu)', element: 'Base: fundamentos iniciais',
+      philosophy: 'É o início da prática. O aluno aprende a etiqueta do dojo, a saudação (Rei), os deslocamentos básicos e a execução dos movimentos.',
+      katas: 'Taikyoku Sono Ichi, Taikyoku Sono Ni',
       focus: 'Posturas fundamentais (Zenkutsu Dachi), socos diretos (Seiken Tsuki) e chutes frontais (Mae Geri).',
       conditioning: 'Mobilidade básica, fortalecimento geral e condicionamento gradual.', cssClass: 'belt-branca', stripe: ''
     },
     laranja: {
-      title: 'Faixa Laranja', kyu: '10º e 9º Kyu', element: 'Base: equilíbrio e estabilidade',
-      philosophy: 'Nesta etapa, o aluno consolida a base, aprende a deslocar-se com mais segurança e começa a combinar defesa, postura e ataque sem perder o controle.',
-      katas: 'Taikyoku Sono San, Pinan Sono Ichi', time: '6 a 9 meses de prática',
+      title: 'Faixa Laranja', kyu: '9º Kyu', element: 'Base: equilíbrio e estabilidade',
+      philosophy: 'Nesta etapa, o aluno consolida os fundamentos e pratica combinações de defesa, postura e ataque com controle.',
+      katas: 'Taikyoku Sono San, Pinan Sono Ichi',
       focus: 'Bloqueios (Jodan Uke, Gedan Barai), chutes circulares baixos (Gedan Mawashi Geri) e postura Kokutsu Dachi.',
       conditioning: 'Resistência geral, agachamentos, exercícios de base e Kumite orientado.', cssClass: 'belt-laranja', stripe: ''
     },
     azul: {
       title: 'Faixa Azul', kyu: '8º e 7º Kyu', element: 'Base: movimentação e fluidez',
-      philosophy: 'O praticante passa a trabalhar deslocamento, esquiva e mudança de direção, aprendendo a responder sem ficar preso a uma única posição.',
-      katas: 'Pinan Sono Ni, Yantsu', time: '9 a 12 meses após a Laranja',
+      philosophy: 'O praticante trabalha deslocamentos, esquivas e mudanças de direção, variando as respostas técnicas.',
+      katas: 'Pinan Sono Ni, Yantsu',
       focus: 'Esquivas (Tai Sabaki), chute circular médio (Mawashi Geri Chudan) e defesas circulares (Mawashi Uke).',
       conditioning: 'Resistência, mobilidade e Kumite com contato controlado.', cssClass: 'belt-azul', stripe: ''
     },
     amarela: {
-      title: 'Faixa Amarela', kyu: '6º e 5º Kyu', element: 'Base: foco e tempo de execução',
-      philosophy: 'O aluno refina o Kime, aprende a escolher melhor o momento da técnica e começa a sustentar ritmo e concentração durante o treino.',
-      katas: 'Pinan Sono San, Tsuki No Kata', time: '1 ano de treino após a Azul',
+      title: 'Faixa Amarela', kyu: '6º e 5º Kyu', element: 'Base: atenção à execução',
+      philosophy: 'O aluno aprimora o Kime e pratica o controle do ritmo, da concentração e do momento de execução.',
+      katas: 'Pinan Sono San, Tsuki No Kata',
       focus: 'Golpes com cotovelo (Hiji Ate), chutes altos (Jodan Geri) e controle da distância e tempo de reação.',
       conditioning: 'Resistência de braços e tronco, além de rounds de Kumite com orientação.', cssClass: 'belt-amarela', stripe: ''
     },
     verde: {
       title: 'Faixa Verde', kyu: '4º e 3º Kyu', element: 'Base: coordenação e controle',
-      philosophy: 'A prática passa a exigir mais coordenação entre combinações, respiração (Ibuki), deslocamento e leitura da distância durante o Kumite.',
-      katas: 'Pinan Sono Shi, Pinan Sono Go, Gekisai Dai', time: '1 ano e meio de prática dedicada',
+      philosophy: 'O treino desenvolve a coordenação entre combinações, respiração (Ibuki), deslocamento e controle da distância no Kumite.',
+      katas: 'Pinan Sono Shi, Pinan Sono Go, Gekisai Dai',
       focus: 'Combinações complexas (Renraku), chutes giratórios (Ushiro Geri) e estratégias táticas de combate livre.',
       conditioning: 'Resistência específica e rounds de Kumite conforme a orientação do dojo.', cssClass: 'belt-verde', stripe: ''
     },
     marrom: {
       title: 'Faixa Marrom', kyu: '2º Kyu', element: 'Base: refinamento e responsabilidade',
-      philosophy: 'O praticante começa a ajudar os mais novos e a revisar suas próprias lacunas. O foco é dar qualidade ao Kihon, ao Kata e ao Kumite, sem pular etapas.',
-      katas: 'Saifa, Seienchin, Garyu', time: '2 a 3 anos de prática consistente',
+      philosophy: 'O praticante auxilia alunos iniciantes e revisa os fundamentos de Kihon, Kata e Kumite.',
+      katas: 'Saifa, Seienchin, Garyu',
       focus: 'Refinamento de Katas superiores, controle da distância e Kumite com intensidade progressiva.',
       conditioning: 'Resistência específica e sequência de rounds conforme o programa do dojo.', cssClass: 'belt-marrom', stripe: ''
     },
     'marrom-preta': {
-      title: 'Faixa Marrom com Ponta Preta', kyu: '1º Kyu', element: 'Base: preparação para o Shodan',
-      philosophy: 'Última etapa antes da Faixa Preta. O praticante revisa fundamentos, assume mais responsabilidade no dojo e se prepara para demonstrar consistência técnica.',
-      katas: 'Saifa, Seienchin, Garyu, Kanku', time: '2 a 3 anos após a Faixa Marrom comum',
+      title: 'Faixa Marrom com Ponta Preta', kyu: '1º Kyu', element: 'Base: preparação para a faixa preta',
+      philosophy: 'Nesta etapa, o praticante revisa os fundamentos e desenvolve maior responsabilidade e consistência técnica.',
+      katas: 'Saifa, Seienchin, Garyu, Kanku',
       focus: 'Katas avançados, aplicação dos fundamentos e liderança responsável no dojo.',
       conditioning: 'Condicionamento e rounds de Kumite de acordo com o programa do exame.', cssClass: 'belt-marrom-preta', stripe: 'black'
     },
     preta: {
-      title: 'Faixa Preta (Shodan)', kyu: '1º Dan (Yudansha - Senpai)', element: 'Base: continuidade e serviço',
-      philosophy: 'O Shodan não encerra o aprendizado. É uma nova responsabilidade: continuar estudando, treinar com regularidade e contribuir para a evolução do dojo.',
-      katas: 'Kanku Dai, Seipai, Sushiho, Bassai Dai', time: 'Mínimo de 4 a 6 anos de dedicação ininterrupta',
+      title: 'Faixa Preta', kyu: '1º Dan', element: 'Base: continuidade e responsabilidade',
+      philosophy: 'A faixa preta representa uma nova etapa de estudo e responsabilidade. O praticante continua treinando e contribui para o desenvolvimento do dojo.',
+      katas: 'Kanku Dai, Seipai, Sushiho, Bassai Dai',
       focus: 'Kihon, Kata, Bunkai, aplicação técnica e preparação para o exame de Dan.',
       conditioning: 'Condicionamento e Kumite conforme as exigências da organização e do dojo.', cssClass: 'belt-preta', stripe: 'gold'
     }
@@ -105,46 +105,46 @@
 
   const DOJOKUN_DATA = {
     1: {
-      num: 'HITOTSU',
-      title: 'Fortalecer o coração e o corpo',
-      body: 'O primeiro preceito estabelece o propósito central do treinamento: desenvolver resistência interior e exterior em conjunto. No Kyokushin, o treino físico não existe separado do treino de caráter — cada repetição, cada queda, cada exaustão é uma oportunidade de cultivar estabilidade emocional.',
-      application: 'Nos momentos em que o treino fica difícil — quando a fadiga aumenta ou a técnica falha — procure manter a postura e continuar com atenção. A constância nas situações adversas é a expressão prática deste preceito.'
+      num: '1',
+      title: 'Treinar o coração e o corpo',
+      body: 'Treinaremos firmemente nosso coração e nosso corpo, para termos um espírito inabalável.',
+      application: 'Mantenha a atenção à técnica durante o treino e siga as orientações do instrutor.'
     },
     2: {
-      num: 'HITOTSU',
-      title: 'Compreender o sentido da prática',
-      body: 'Treinar sem compreensão é repetir sem aprender. Este preceito orienta o praticante a buscar o porquê por trás de cada técnica, cada regra do dojo e cada decisão do Sensei — desenvolvendo discernimento em vez de obediência cega.',
-      application: 'Antes de uma aula, relembre o que foi corrigido na anterior. Depois do treino, anote o que foi trabalhado e o que faz sentido revisar. A reflexão transforma a prática em aprendizado real.'
+      num: '2',
+      title: 'Estudar a arte do Karate',
+      body: 'Alimentaremos a verdadeira significação, arte marcial do karate, para que no devido tempo, os nossos sentidos possam atuar melhor.',
+      application: 'Estude os fundamentos do Karate e pratique conforme a orientação do dojo.'
     },
     3: {
-      num: 'HITOTSU',
-      title: 'Cultivar disposição e constância',
-      body: 'O Kyokushin é construído por quem aparece. Não pelo talento pontual, mas pela presença consistente ao longo do tempo. Este preceito reconhece que o progresso técnico e de caráter é resultado de uma escolha repetida diariamente.',
-      application: 'Apareça no dojo mesmo quando a motivação for baixa. Contribua com o treino dos colegas. A disposição que você traz para o tatame influencia o ambiente de todos ao redor.'
+      num: '3',
+      title: 'Cultivar o espírito de abnegação',
+      body: 'Com verdadeiro vigor, procuraremos cultivar, o espírito de abnegação.',
+      application: 'Participe do treino com dedicação e contribua com os demais praticantes.'
     },
     4: {
-      num: 'HITOTSU',
-      title: 'Respeitar a cortesia e a experiência',
-      body: 'O dojo tem hierarquia por uma razão funcional: ela preserva a transmissão do conhecimento. Respeitar os mais experientes não é subordinação cega — é reconhecer que há um caminho percorrido antes de você que merece atenção.',
-      application: 'Cuide do Rei (saudação) em todas as entradas, saídas e interações no dojo. Use a força apenas quando necessário e nunca para demonstrar superioridade sobre colegas de treino.'
+      num: '4',
+      title: 'Observar a cortesia e evitar a violência',
+      body: 'Observaremos as regras de cortesia, respeito aos nossos superiores, e de abstermo-nos da violência.',
+      application: 'Respeite as normas de cortesia, os instrutores e os demais praticantes.'
     },
     5: {
-      num: 'HITOTSU',
-      title: 'Manter princípios com humildade',
-      body: 'A faixa não define o caráter. Um praticante de alta graduação que abandona os princípios do dojo perdeu algo essencial. A humildade não é fraqueza — é a capacidade de continuar aprendendo independentemente do que você já conquistou.',
-      application: 'Trate o aluno mais novo com a mesma atenção que gostaria de ter recebido no início. Revisitar os fundamentos básicos com regularidade é sinal de maturidade, não de retrocesso.'
+      num: '5',
+      title: 'Praticar a humildade',
+      body: 'Seguiremos nosso Deus, eternas verdades, jamais esqueceremos, da verdadeira virtude da humildade.',
+      application: 'Mantenha uma postura respeitosa e esteja disposto a aprender em todas as etapas da prática.'
     },
     6: {
-      num: 'HITOTSU',
-      title: 'Buscar conhecimento com propósito',
-      body: 'O estudo técnico e o condicionamento físico têm valor quando servem ao desenvolvimento da pessoa. Este preceito alerta contra a acumulação de técnicas ou de força sem conexão com o propósito mais amplo da prática marcial.',
-      application: 'Estude os Katas não apenas para memorizar os movimentos, mas para compreender o que cada passagem revela sobre princípios de combate e de presença. O conhecimento que não é integrado à prática não cumpre seu papel.'
+      num: '6',
+      title: 'Buscar sabedoria e conhecimento',
+      body: 'Olharemos para o alto, para a sabedoria e para o poder, não procurando outros desejos.',
+      application: 'Dedique-se ao estudo e à prática com atenção às orientações do instrutor.'
     },
     7: {
-      num: 'HITOTSU',
-      title: 'Agir com presença e responsabilidade',
-      body: 'O caminho do Kyokushin não termina fora do dojo. O último preceito convida o praticante a levar o que foi desenvolvido no treino para as relações, decisões e responsabilidades da vida cotidiana.',
-      application: 'Observe como você reage sob pressão fora do treino. A disciplina cultivada no dojo — a calma, a atenção, a responsabilidade — deve gradualmente se tornar parte da forma como você existe no mundo.'
+      num: '7',
+      title: 'Aplicar a filosofia na vida',
+      body: 'Toda a nossa vida, através da disciplina do Karate Kyokushin, procuraremos preencher a verdadeira significação da filosofia da vida.',
+      application: 'Aplique os princípios de disciplina e respeito também fora do dojo.'
     }
   };
 
@@ -568,7 +568,6 @@
       qs('#lp-belt-title').textContent = data.title;
       qs('#lp-belt-philosophy').textContent = data.philosophy;
       qs('#lp-belt-katas').textContent = data.katas;
-      qs('#lp-belt-time').textContent = data.time;
       qs('#lp-belt-focus').textContent = data.focus;
       qs('#lp-belt-conditioning').textContent = data.conditioning;
       if (beltStripes) {

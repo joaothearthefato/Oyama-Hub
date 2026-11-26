@@ -449,6 +449,12 @@
   };
 
   /* ─── 7. ABRIR / FECHAR PAINEL & TRAP DE FOCO ─── */
+  function getPanelFocusableElements() {
+    return [...panel.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )].filter(element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden');
+  }
+
   function openPanel() {
     panel.classList.add('open');
     panel.setAttribute('aria-hidden', 'false');
@@ -457,7 +463,7 @@
 
     // Foco no primeiro elemento interativo
     setTimeout(() => {
-      const firstFocusable = panel.querySelector('button, [tabindex="0"]');
+      const firstFocusable = getPanelFocusableElements()[0];
       if (firstFocusable) firstFocusable.focus();
     }, 80);
 
@@ -500,7 +506,28 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && panel.classList.contains('open')) {
       closePanel(true);
+      return;
     }
+
+    if (e.key === 'Tab' && panel.classList.contains('open')) {
+      const focusable = getPanelFocusableElements();
+      if (!focusable.length) {
+        e.preventDefault();
+        panel.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
     if ((e.altKey || e.metaKey) && (e.key === 'a' || e.key === 'A')) {
       e.preventDefault();
       if (panel.classList.contains('open')) {
@@ -614,9 +641,24 @@
   // Abrir Tradutor VLibras (Língua Brasileira de Sinais)
   btnVLibras?.addEventListener('click', () => {
     closePanel(false);
-    const accessBtn = document.querySelector('[vw-access-button]');
-    if (accessBtn) accessBtn.click();
-    announceToScreenReader('Tradutor VLibras aberto.');
+    const widget = window.VLibrasWidget;
+    const widgetButton = document.querySelector('#vlibras-access-wrapper')?.shadowRoot?.querySelector('#vlibras-button');
+    const legacyButton = document.querySelector('[vw-access-button]');
+
+    if (widget && typeof widget.open === 'function') {
+      widget.open();
+      announceToScreenReader('Abrindo o tradutor VLibras.');
+    } else if (widgetButton) {
+      widgetButton.click();
+      announceToScreenReader('Abrindo o tradutor VLibras.');
+    } else if (legacyButton) {
+      legacyButton.click();
+      announceToScreenReader('Abrindo o tradutor VLibras.');
+    } else {
+      const message = 'O tradutor VLibras não foi carregado. Verifique a conexão e tente novamente.';
+      announceToScreenReader(message);
+      window.a11yVisualNotify(message, 'error');
+    }
   });
 
   // Restaurar padrões
