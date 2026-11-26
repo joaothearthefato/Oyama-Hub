@@ -501,11 +501,13 @@ INSERT INTO katas (nome, descricao, video_url, categoria, nivel, ordem) VALUES
 INSERT IGNORE INTO usuarios (nome, email, senha_hash, nascimento, tipo, faixa_id, ativo, foto_perfil) 
 VALUES (
     'Administrador Sistema', 
-    'admin@admin.com', 
-    '$2y$10$r/TVXDwz0muD99PadzTJ2ubc2KTYMfzH0q4kArsAwongs0fLhYRIO', 
+    'joao@gmail.com',
+    '$2y$10$bzmS0mkbxO2iEOHeBFGC8uKaAv/6HutmpfycVMHYXrJIUpZO8gIxq',
     '1990-01-01', 
     'admin', 
     8, 
     1, 
     'default_avatar.png'
 );
+
+select * from usuarios;
