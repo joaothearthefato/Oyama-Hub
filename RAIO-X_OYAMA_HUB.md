@@ -59,12 +59,11 @@ Kyokushin-Karate/
 ├── sitemap.xml                 ← Mapa do site para SEO
 │
 ├── config/
-│   ├── database.php            ← Configuração PDO centralizada (Singleton)
-│   └── database.example.php   ← Template para configuração local
+│   └── database.php            ← Configuração centralizada do banco (ambiente/local)
 │
 ├── php/                        ← Backend PHP principal
 │   ├── session.php             ← Inicialização segura de sessão
-│   ├── config.php              ← Conexão MySQLi (usada pela maioria das páginas)
+│   ├── database.php            ← Conexão MySQLi (usada pelas páginas)
 │   ├── csrf.php                ← Sistema CSRF centralizado
 │   ├── auth_check.php          ← Middleware de autenticação e autorização
 │   ├── login.php               ← Login de usuários
@@ -75,7 +74,6 @@ Kyokushin-Karate/
 │   ├── redefinir_senha.php     ← Redefinição de senha via token
 │   ├── solicitar_recuperacao.php ← Solicitação de link de recuperação
 │   ├── acessibilidade.php      ← Página de declaração de acessibilidade
-│   ├── Database.php            ← Classe OOP alternativa de conexão
 │   ├── setup_db.php            ← Script de setup inicial do banco
 │   └── admin/                  ← Painel Administrativo
 │       ├── header.php          ← Shell HTML do admin (sidebar, nav)
@@ -1085,9 +1083,8 @@ Exibidos na landing page na seção `#dojokun` em japonês e português.
 # Importar: database/schema.sql
 # Isso cria todas as tabelas + insere o conteúdo + cria admin
 
-# 5. Configurar credenciais
-# Editar: config/database.php (host, dbname, username, password)
-# E/ou: php/config.php (conexão MySQLi)
+# 5. Configurar credenciais em config/database.local.php (arquivo ignorado pelo Git)
+# Para hospedagem, usar os dados MySQL fornecidos pelo painel do provedor
 
 # 6. Verificar uploads/
 # Deve ter permissão de escrita (gravação de fotos de perfil)
@@ -1108,13 +1105,14 @@ Senha: (definida no hash bcrypt do schema.sql)
 
 ### Suporte a Variáveis de Ambiente
 
-O `config/database.php` lê automaticamente as variáveis de ambiente se definidas:
+`config/database.php` lê as variáveis de ambiente abaixo, que têm precedência sobre `config/database.local.php`:
 
 ```env
 DB_HOST=localhost
 DB_NAME=oyama_hub
 DB_USER=root
 DB_PASSWORD=senha
+DB_PORT=3306
 DB_CHARSET=utf8mb4
 ```
 

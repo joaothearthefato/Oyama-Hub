@@ -17,7 +17,7 @@ A base possui uma identidade visual consistente, um conjunto amplo de funcionali
 
 Os maiores riscos encontrados são operacionais e de segurança:
 
-1. Credencial de banco de dados presente no código-fonte em `php/config.php` e `php/Database.php`.
+1. Na versão examinada nesta auditoria, havia credencial de banco no código-fonte; a configuração atual deve ser feita por variáveis de ambiente ou `config/database.local.php`.
 2. APIs administrativas mutáveis sem validação CSRF centralizada.
 3. Exclusão de treino permitida via GET, sem CSRF obrigatório.
 4. Alteração de progresso sem CSRF.
@@ -101,8 +101,8 @@ Não foi fornecido domínio público, hostname de produção ou URL externa. Por
 
 ### Núcleo da aplicação
 
-- `php/config.php`: conexão/configuração do banco.
-- `php/Database.php`: singleton PDO.
+- `php/db_connection.php`: conexão MySQLi.
+- `config/database.php`: configuração central do banco e conexão PDO opcional.
 - `php/auth_check.php`: helpers de autenticação/autorização.
 - `php/csrf.php`: geração e validação de tokens CSRF.
 - `php/setup_db.php`: instalação/migração via PHP.
@@ -259,7 +259,7 @@ A landing reforça uma identidade marcial e aspiracional. O produto deixa de ser
 - O projeto está em `c:\xampp\htdocs`, indicando uso local de XAMPP.
 - `.htaccess` usa `mod_rewrite`, `mod_headers`, `mod_deflate` e `mod_expires`.
 - O `RewriteBase` está definido como `/Kyokushin-Karate/`.
-- A aplicação usa `localhost` como host de banco em `php/config.php`.
+- A configuração observada na auditoria usava `localhost`; em produção, o host deve ser o fornecido pelo provedor.
 
 ### O que não foi comprovado
 
@@ -339,13 +339,13 @@ Não foram encontrados dados reais de Lighthouse, CrUX, RUM ou PageSpeed. Portan
 
 ### Segredos
 
-`php/config.php` contém usuário e senha de banco diretamente no código. `php/Database.php` recebe os mesmos valores. Esse é o achado de maior criticidade.
+Na versão examinada nesta auditoria, os arquivos de conexão continham credenciais diretamente no código. A configuração atual usa `config/database.local.php` (ignorado pelo Git) ou variáveis de ambiente; não publique credenciais. O histórico Git ainda pode conter versões antigas, portanto credenciais anteriormente expostas devem ser rotacionadas.
 
 **Ação obrigatória:**
 
 - revogar/rotacionar a senha exposta;
-- remover o segredo do código e do histórico Git;
-- usar variáveis de ambiente ou arquivo fora da raiz pública;
+- rotacionar credenciais anteriormente expostas;
+- manter credenciais em variáveis de ambiente ou arquivo local ignorado pelo Git;
 - revisar backups e cópias do repositório;
 - limitar permissões do usuário do banco;
 - não usar `root` pela aplicação.
@@ -1153,8 +1153,7 @@ Antes de produzir conteúdo, validar intenção e volume em Keyword Planner, Sea
 
 | Elemento/Página | Tipo de Problema | Gravidade | Descrição do Ocorrido |
 |---|---|---|---|
-| `php/config.php` | Segurança | Alta/Crítica | Usuário e senha de banco estão diretamente no código. Recomenda-se rotação imediata. |
-| `php/Database.php` | Arquitetura/Segurança | Alta | Repete dependência de credencial e mantém segunda camada de conexão. |
+| Configuração do banco | Segurança | Resolvido parcialmente | A configuração atual usa ambiente/arquivo local; credenciais que existiram em versões antigas ainda devem ser rotacionadas. |
 | `php/login.php` | Autorização | Alta | Consulta usuário apenas por e-mail e não verifica `ativo = 1`. |
 | `php/login.php` | Funcionalidade | Alta | Recuperação de senha apenas simula envio; não existe fluxo real. |
 | `dashboard/deletar_treino.php` | CSRF/Integridade | Alta | GET pode excluir treino; token só é validado em POST. |

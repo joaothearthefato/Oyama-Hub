@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/session.php';
-require 'config.php';
+require_once __DIR__ . '/db_connection.php';
 require_once '../includes/icons.php';
 
 if (!isset($_SESSION['id'])) {

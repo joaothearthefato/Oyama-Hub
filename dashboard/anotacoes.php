@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../php/session.php';
-require_once __DIR__ . '/../php/config.php';
+require_once __DIR__ . '/../php/db_connection.php';
 require_once __DIR__ . '/../php/csrf.php';
 
 // Validação de Sessão

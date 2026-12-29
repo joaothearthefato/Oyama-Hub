@@ -1,14 +1,16 @@
 # Deploy e operação
 
-## Ambiente (Modo Demonstração)
+## Configuração do banco
 
-Para fins didáticos e demonstração prática, as credenciais do banco MySQL estão diretamente centralizadas em `config/database.php`. O sistema possui suporte nativo e fallback automático entre senha padrão vazia do XAMPP e senha de laboratório (`Home@spSENAI2025!`), dispensando o uso de arquivo `.env` para simplificar a apresentação e testes.
+O projeto carrega a configuração de `config/database.php`, mesclada com o arquivo local ignorado pelo Git `config/database.local.php` e com variáveis de ambiente. Variáveis de ambiente têm precedência. Não há tentativa automática de adivinhar ou alternar senhas.
 
-Caso seja necessário personalizar as credenciais, altere diretamente o arquivo `config/database.php`.
+Para desenvolvimento local, crie `config/database.local.php` com `host`, `dbname`, `username`, `password`, `port` e `charset`. Em hospedagem compartilhada, use exatamente o hostname MySQL, nome completo do banco, usuário, senha e porta mostrados no painel do provedor; o hostname frequentemente não é `localhost`.
 
 ## Banco
 
-- Instalação nova: execute `database/schema.sql`.
+- Crie primeiro um banco vazio no phpMyAdmin ou painel da hospedagem. O usuário MySQL precisa ter permissão para criar tabelas e inserir dados nele.
+- Instalação nova: selecione o banco criado e importe `database/schema.sql`; o schema não cria nem seleciona um nome fixo de banco.
+- Alternativamente, depois de criar e configurar o banco, execute `php php/setup_db.php` via CLI.
 - Instalação existente: aplique as migrations em ordem, incluindo `002_remove_professor_account_type.sql` para substituir contas professor/sensei por aluno. O papel `admin` permanece reservado ao painel administrativo.
 - `legacy/sql/schema.v2.5.sql` e `sql/schema.sql` são históricos e não devem ser usados em instalações ou migrações atuais.
 

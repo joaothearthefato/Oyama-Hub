@@ -1,6 +1,6 @@
 <?php
 // admin/api/bootstrap.php - Base comum das APIs REST administrativas
-require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/../../db_connection.php';
 require_once __DIR__ . '/../../auth_check.php';
 require_once __DIR__ . '/../../csrf.php';
 

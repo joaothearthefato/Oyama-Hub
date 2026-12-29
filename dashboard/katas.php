@@ -5,7 +5,7 @@ if (!isset($_SESSION['id'])) {
     exit;
 }
 
-require_once __DIR__ . '/../php/config.php';
+require_once __DIR__ . '/../php/db_connection.php';
 require_once __DIR__ . '/../php/csrf.php';
 $conexao = $conn;
 $usuario_id = $_SESSION['id'];

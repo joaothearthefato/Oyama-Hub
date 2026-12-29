@@ -15,12 +15,29 @@ Plataforma web para praticantes de Karate Kyokushin organizarem treinos, estudar
 - `docs/`: auditorias, requisitos e documentação operacional.
 - `legacy/`: arquivos históricos sem referências ativas, mantidos para consulta.
 
-## Configuração local (Modo Demonstração)
+## Configuração do banco de dados
 
-1. **Sem necessidade de `.env`**: As credenciais de conexão estão diretamente em `config/database.php`, pré-configuradas para XAMPP local padrão (usuário `root`, senha vazia ou senha do laboratório SENAI `Home@spSENAI2025!`). O sistema faz detecção e fallback automático entre ambas.
-2. Caso utilize outra credencial, basta editar diretamente o arquivo `config/database.php`.
-3. Importe o banco de dados executando `database/schema.sql` no phpMyAdmin ou execute via CLI: `php php/setup_db.php`.
-4. Aponte o Apache do XAMPP para a raiz do projeto (ex: `http://localhost/Kyokushin-Karate/`).
+1. Inicie Apache e MySQL/MariaDB. No phpMyAdmin ou painel da hospedagem, crie um banco vazio com charset `utf8mb4`.
+2. Crie `config/database.local.php` (esse arquivo é ignorado pelo Git) e informe os dados do banco:
+
+   ```php
+   <?php
+   $db_config = [
+       'host' => 'localhost',
+       'dbname' => 'oyama_hub',
+       'username' => 'root',
+       'password' => '',
+       'port' => 3306,
+       'charset' => 'utf8mb4',
+   ];
+   ```
+
+   Use os valores do provedor em hospedagem compartilhada — especialmente o host MySQL e o nome completo do banco. Não presuma que `localhost` ou `oyama_hub` sejam válidos fora do ambiente local.
+3. No phpMyAdmin, selecione o banco criado e importe `database/schema.sql`. O arquivo cria tabelas e dados iniciais dentro do banco selecionado.
+4. A alternativa é executar `php php/setup_db.php` pela CLI depois de configurar a conexão e criar o banco.
+5. Aponte o Apache para a raiz do projeto (ex.: `http://localhost/Kyokushin-Karate/`).
+
+Em servidores que oferecem variáveis de ambiente, use `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` e, se necessário, `DB_PORT` e `DB_CHARSET`. As variáveis de ambiente têm precedência sobre `config/database.local.php`.
 
 ## Testes
 

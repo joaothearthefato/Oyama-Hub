@@ -7,7 +7,7 @@ O projeto usa PHP procedural e URLs baseadas em arquivos. A raiz continua sendo 
 ## Camadas
 
 - **Entrada pública:** `index.html`, `php/login.php`, `php/registro.php` e recuperação de senha.
-- **Infraestrutura:** `php/config.php`, `php/Database.php`, `php/session.php`, `php/csrf.php` e `php/auth_check.php`.
+- **Infraestrutura:** `config/database.php`, `php/db_connection.php`, `php/session.php`, `php/csrf.php` e `php/auth_check.php`.
 - **Aluno:** `php/dashboard.php` e `dashboard/`.
 - **Admin:** `php/admin/` e `php/admin/api/`.
 - **Componentes:** `includes/`, `js/app-modal.js` e tokens CSS.
@@ -21,16 +21,16 @@ session.php
 ├── auth_check.php
 └── csrf.php
 
-config.php
-└── Database.php
+db_connection.php
+└── config/database.php
 
 php/admin/header.php
-├── config.php
+├── db_connection.php
 ├── auth_check.php
 └── csrf.php
 
 php/admin/api/bootstrap.php
-├── config.php
+├── db_connection.php
 ├── auth_check.php
 └── csrf.php
 ```

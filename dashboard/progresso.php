@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../php/session.php';
-require '../php/config.php';
+require __DIR__ . '/../php/db_connection.php';
 
 if (!isset($_SESSION['id'])) {
     header("Location: ../php/login.php");

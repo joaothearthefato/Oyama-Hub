@@ -1,6 +1,6 @@
 <?php
 // setup_db.php - Dynamic DB Migration & Seed script for Oyama Hub
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/db_connection.php';
 require_once __DIR__ . '/auth_check.php';
 require_once __DIR__ . '/csrf.php';
 
@@ -32,19 +32,18 @@ if (file_exists($sqlFile)) {
     
     foreach ($statements as $stmt) {
         if (empty($stmt)) continue;
-        if (stristr($stmt, 'CREATE DATABASE') || stristr($stmt, 'USE oyama_hub')) {
-            @mysqli_query($conn, $stmt);
-            continue;
-        }
-        if (@mysqli_query($conn, $stmt)) {
+        if (mysqli_query($conn, $stmt)) {
             $success++;
         } else {
             $errors++;
+            echo "  x Comando $errors falhou: " . mysqli_error($conn) . "\n";
         }
     }
     echo "✔ SQL Schema processado: $success comandos executados, $errors avisos/ignorados.\n";
 } else {
-    echo "⚠ Schema operacional não encontrado em database/schema.sql.\n";
+    http_response_code(500);
+    echo "ERRO: schema operacional não encontrado em database/schema.sql.\n";
+    exit(1);
 }
 
 // Helper to safely add column if missing
@@ -68,6 +67,12 @@ function addColumnIfMissing($conn, $table, $column, $definition) {
 
 // 3. Log initial setup activity
 @mysqli_query($conn, "INSERT INTO atividades (acao, detalhes, ip) VALUES ('system_setup', 'Migração de banco realizada com sucesso', '127.0.0.1')");
+
+if ($errors > 0) {
+    http_response_code(500);
+    echo "\n=== CONFIGURAÇÃO INCOMPLETA: corrija os erros acima e tente novamente. ===\n";
+    exit(1);
+}
 
 echo "\n=== CONFIGURAÇÃO CONCLUÍDA COM SUCESSO! ===\n";
 ?>

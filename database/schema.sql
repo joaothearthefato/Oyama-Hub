@@ -1,12 +1,5 @@
--- ═══════════════════════════════════════════════════════════════
---  OYAMA HUB — Schema v3.0 (Consolidated)
--- ═══════════════════════════════════════════════════════════════
-
-CREATE DATABASE IF NOT EXISTS oyama_hub
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-  
-USE oyama_hub;
+-- Oyama Hub schema v3.0 (Consolidated)
+-- Select or create the target database in your hosting panel before importing.
 
 -- ───────────────────────────────────────────────────────────────
 -- 1. FAIXAS (Independent)
