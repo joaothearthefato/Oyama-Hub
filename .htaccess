@@ -39,9 +39,6 @@
     # Previne que o browser "adivinhe" o MIME type
     Header always set X-Content-Type-Options "nosniff"
 
-    # Protege contra clickjacking (iframes externos nao podem embeds do site)
-    Header always set X-Frame-Options "SAMEORIGIN"
-
     # Controla informacao de referencia enviada em requisicoes
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
@@ -56,8 +53,9 @@
     # - fonts.googleapis.com / fonts.gstatic.com: fontes Google Fonts
     # - vlibras.gov.br: widget de acessibilidade VLibras
     # - youtube.com / youtube-nocookie.com: links/iframes de videos
+    # - joaopedropaiva.dev e joaopedrodepaiva.netlify.app: portfólios autorizados
     # - 'unsafe-inline': necessario para os estilos e scripts inline existentes no projeto
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://vlibras.gov.br https://cdn.jsdelivr.net https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://vlibras.gov.br; font-src 'self' data: https://fonts.gstatic.com https://vlibras.gov.br https://cdn.jsdelivr.net; img-src 'self' data: https: https://vlibras.gov.br; connect-src 'self' https://vlibras.gov.br; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://vlibras.gov.br; object-src 'none'; base-uri 'self'; form-action 'self';"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://vlibras.gov.br https://cdn.jsdelivr.net https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://vlibras.gov.br; font-src 'self' data: https://fonts.gstatic.com https://vlibras.gov.br https://cdn.jsdelivr.net; img-src 'self' data: https: https://vlibras.gov.br; connect-src 'self' https://vlibras.gov.br; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://vlibras.gov.br; frame-ancestors 'self' https://joaopedropaiva.dev https://joaopedrodepaiva.netlify.app; object-src 'none'; base-uri 'self'; form-action 'self';"
 </IfModule>
 
 # ============================================================

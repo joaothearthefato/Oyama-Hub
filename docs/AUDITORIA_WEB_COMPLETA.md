@@ -321,11 +321,11 @@ Não foram encontrados dados reais de Lighthouse, CrUX, RUM ou PageSpeed. Portan
 ### Cabeçalhos configurados no `.htaccess`
 
 - `X-Content-Type-Options: nosniff`.
-- `X-Frame-Options: SAMEORIGIN`.
+- CSP `frame-ancestors 'self' https://joaopedropaiva.dev https://joaopedrodepaiva.netlify.app`, limitando a incorporação ao próprio site e aos portfólios autorizados.
 - `Referrer-Policy: strict-origin-when-cross-origin`.
 - `Permissions-Policy` restritiva para geolocalização, microfone, câmera, pagamento e USB.
 - Remoção de `X-Powered-By` e tentativa de remover `Server`.
-- CSP com `default-src 'self'`, fontes Google, YouTube e regras de formulário.
+- CSP com `default-src 'self'`, fontes Google, YouTube, regras de formulário e permissão explícita para o portfólio incorporar o site.
 
 ### Problemas da CSP
 
@@ -389,16 +389,9 @@ O modal de “esqueci minha senha” apenas simula envio com timeout. Não há:
 
 Não foi identificada limitação de tentativas para login, cadastro, APIs administrativas ou recuperação de senha.
 
-#### Sessão não centralizada
+#### Configuração da sessão
 
-Há vários `session_start()` distribuídos. Não foi encontrada configuração explícita e centralizada de:
-
-- `HttpOnly`;
-- `Secure`;
-- `SameSite`;
-- timeout por inatividade;
-- renovação periódica;
-- modo estrito de sessão.
+A sessão é iniciada por `php/session.php`, que configura o cookie como `HttpOnly`, usa `Secure` e `SameSite=None` em HTTPS para permitir o uso do site em iframe cross-site, e mantém `SameSite=Lax` em HTTP para desenvolvimento local. Timeout por inatividade, renovação periódica e modo estrito ainda não estão configurados.
 
 #### Admin seed previsível
 

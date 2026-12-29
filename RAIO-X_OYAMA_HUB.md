@@ -381,7 +381,7 @@ Usuário → login.php (POST)
 
 #### [`php/session.php`](file:///c:/xampp/htdocs/Kyokushin-Karate/php/session.php)
 - Inicializa sessão com configurações seguras
-- Define cookie `HttpOnly`, `SameSite=Strict`
+- Define cookie `HttpOnly`; em HTTPS usa `Secure` e `SameSite=None` para permitir o iframe do portfólio, e em HTTP mantém `SameSite=Lax`
 
 #### [`php/csrf.php`](file:///c:/xampp/htdocs/Kyokushin-Karate/php/csrf.php)
 Sistema CSRF completo com 4 funções:
@@ -1122,7 +1122,7 @@ DB_CHARSET=utf8mb4
 
 - Regras de rewrite para URLs amigáveis
 - Proteção de diretórios sensíveis (`config/`, `database/`)
-- Headers de segurança (X-Frame-Options, X-Content-Type-Options)
+- Headers de segurança (CSP `frame-ancestors`, X-Content-Type-Options)
 - Redirecionamento HTTPS (se configurado)
 
 ### Migrations
